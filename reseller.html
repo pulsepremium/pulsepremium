@@ -3,64 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>PULSE Premium — VIP Reseller Portal</title>
+    <title>PULSE Premium Store</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: #111111; color: #ffffff; min-height: 100vh; position: relative; overflow-x: hidden; }
-        body.locked { overflow: hidden; }
-
-        /* Passcode Lock Screen */
-        .lock-overlay {
-            position: fixed; inset: 0; background: #0c0c0c;
-            z-index: 9999; display: flex; align-items: center; justify-content: center;
-            padding: 20px; transition: opacity 0.35s ease, visibility 0.35s ease;
-        }
-        .lock-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .lock-card {
-            width: 100%; max-width: 360px; background: #161616;
-            border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 28px;
-            padding: 32px 24px; text-align: center;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(212, 175, 55, 0.08);
-        }
-        .lock-badge {
-            display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 2px;
-            color: #111111; background: linear-gradient(135deg, #D4AF37, #B5952F);
-            padding: 5px 14px; border-radius: 50px; margin-bottom: 14px; text-transform: uppercase;
-        }
-        .lock-title { font-size: 1.45rem; font-weight: 800; color: #D4AF37; letter-spacing: 2px; margin-bottom: 8px; }
-        .lock-sub { font-size: 0.8rem; color: #999999; margin-bottom: 22px; line-height: 1.5; }
-        .lock-input {
-            width: 100%; background: #0a0a0a; border: 1px solid rgba(212, 175, 55, 0.3);
-            color: #ffffff; padding: 13px 16px; border-radius: 14px; font-size: 0.95rem;
-            text-align: center; outline: none; margin-bottom: 12px; transition: 0.2s;
-        }
-        .lock-input:focus { border-color: #D4AF37; box-shadow: 0 0 12px rgba(212, 175, 55, 0.25); }
-        .lock-btn {
-            width: 100%; background: linear-gradient(135deg, #D4AF37, #B5952F);
-            color: #111111; border: none; padding: 13px; border-radius: 14px;
-            font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: 0.2s;
-        }
-        .lock-btn:active { transform: scale(0.97); }
-        .lock-error { color: #ff5c5c; font-size: 0.78rem; margin-top: 10px; min-height: 18px; }
-        @keyframes lockShake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
-        .shake { animation: lockShake 0.35s ease; }
-
         .snowarea { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; filter: blur(2px); }
         .snowflake { color: rgba(212, 175, 55, 0.3); font-size: 1.2em; position: absolute; top: -10%; animation: fall 10s linear infinite, shake 3s ease-in-out infinite; }
         @keyframes fall { 0% { top: -10%; } 100% { top: 100%; } }
         @keyframes shake { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(30px); } }
-
-        header { position: sticky; top: 0; background: rgba(17, 17, 17, 0.98); backdrop-filter: blur(12px); padding: 15px 20px; z-index: 100; border-bottom: 1px solid rgba(212,175,55,0.15); text-align: center; }
-        .site-title { font-size: 1.5rem; font-weight: 800; color: #D4AF37; text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; }
-        .reseller-pill { display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; color: #D4AF37; background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.35); padding: 3px 12px; border-radius: 50px; margin-bottom: 10px; }
+        header { position: sticky; top: 0; background: rgba(17, 17, 17, 0.98); backdrop-filter: blur(12px); padding: 15px 20px; z-index: 100; border-bottom: 1px solid rgba(212,175,55,0.1); text-align: center; }
+        .site-title { font-size: 1.6rem; font-weight: 800; color: #D4AF37; text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
         .search-container { display: flex; align-items: center; background: #0a0a0a; border-radius: 12px; padding: 10px 15px; border: 1px solid rgba(255,255,255,0.05); max-width: 500px; margin: 0 auto; }
         .search-container input { background: transparent; border: none; color: #fff; width: 100%; outline: none; margin-left: 10px; font-size: 0.95rem; }
         .welcome-msg { max-width: 500px; margin: 20px auto 5px auto; text-align: center; padding: 0 25px; font-size: 0.82rem; line-height: 1.5; color: #999999; }
+
+        /* Category Tabs */
+        .cat-tabs-wrap { max-width: 800px; margin: 14px auto 4px auto; padding: 0 20px; position: relative; z-index: 2; }
+        .cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .cat-tabs::-webkit-scrollbar { display: none; }
+        .cat-tab { flex: 0 0 auto; background: #1a1a1a; color: #cccccc; border: 1px solid rgba(212, 175, 55, 0.22); padding: 7px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.2s; white-space: nowrap; }
+        .cat-tab.active { background: linear-gradient(135deg, #D4AF37, #B5952F); color: #111111; border-color: #D4AF37; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3); }
+
         main { padding: 10px 20px; position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding-bottom: 90px; }
         .category-title { font-size: 0.85rem; color: #D4AF37; text-transform: uppercase; margin: 25px 0 15px 0; font-weight: 700; border-left: 4px solid #D4AF37; padding-left: 12px; letter-spacing: 1.5px; }
         .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 15px 10px; justify-content: center; justify-items: center; }
@@ -70,204 +33,184 @@
         .icon-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
         .product-card h3 { font-size: 0.65rem; color: #E0E0E0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
         .join-float { position: fixed; bottom: 25px; right: 20px; background: linear-gradient(135deg, #D4AF37, #B5952F); color: #111111 !important; padding: 12px 22px; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 0.85rem; box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4); z-index: 2000; transition: 0.3s; display: inline-block; text-align: center; }
-
-        /* Modal Style */
+        
+        /* Modal Style - Fixed Logo Centering */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 3000; overflow-y: auto; }
         .modal-content { width: 95%; max-width: 450px; margin: 40px auto; padding: 30px 15px; background: #111111; border-radius: 35px; border: 1px solid rgba(212,175,55,0.2); box-shadow: 0 30px 60px rgba(0,0,0,0.8); opacity: 0; transform: translateY(20px); transition: 0.3s ease-out; display: flex; flex-direction: column; align-items: center; }
         .modal-overlay.open .modal-content { opacity: 1; transform: translateY(0); }
         .back-btn { background: #1f1f1f; border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; cursor: pointer; align-self: flex-start; margin-bottom: 15px; }
-
+        
         .app-main-icon { width: 110px; height: 110px; border-radius: 28px; border: 3px solid rgba(212,175,55,0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.4); margin: 0 auto 15px auto; display: block; }
         .app-name-large { font-size: 1.5rem; font-weight: 800; margin-bottom: 5px; color: #fff; text-align: center; }
-        .selection-instruction { font-size: 0.72rem; color: #D4AF37; margin-bottom: 22px; font-weight: 500; text-align: center; line-height: 1.5; }
+        .selection-instruction { font-size: 0.72rem; color: #D4AF37; margin-bottom: 25px; font-weight: 500; text-align: center; line-height: 1.5; }
+        
+        /* Categorized Plan Card & Quantity Stepper */
+        .price-category-card { background: #0a0a0a; border-radius: 22px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(212,175,55,0.12); text-align: left; width: 100%; }
+        .price-category-header { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; flex-wrap: wrap; }
+        .price-category-title { color: #ffffff; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.3px; }
+        .price-category-badge { background: rgba(212, 175, 55, 0.16); color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.35); font-size: 0.68rem; font-weight: 700; padding: 3px 10px; border-radius: 8px; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #1a1a1a; padding: 14px 15px; border-radius: 15px; margin-bottom: 9px; border: 1.5px solid rgba(255,255,255,0.04); transition: 0.25s; }
+        .price-row:last-child { margin-bottom: 0; }
+        .price-row.selected { border-color: #D4AF37; background: rgba(212, 175, 55, 0.12); }
+        .price-info { flex: 1; min-width: 0; }
+        .price-info h4 { font-size: 0.9rem; color: #fff; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+        .price-amount { font-size: 0.98rem; color: #D4AF37; font-weight: 800; display: block; }
 
-        .price-category-card { background: #0a0a0a; border-radius: 22px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.03); text-align: left; width: 100%; }
-        .price-category-title { color: #999999; font-size: 0.75rem; font-weight: bold; margin-bottom: 10px; text-transform: uppercase; border-left: 3px solid #D4AF37; padding-left: 8px; }
-        .price-row { display: flex; justify-content: space-between; align-items: center; background: #1f1f1f; padding: 15px; border-radius: 12px; margin-bottom: 8px; border: 2px solid transparent; cursor: pointer; transition: 0.3s; }
-        .price-row.selected { border-color: #D4AF37; background: rgba(212, 175, 55, 0.15); }
-        .price-info h4 { font-size: 0.85rem; color: #fff; margin-bottom: 2px; }
-        .price-info span { font-size: 1.2rem; color: #D4AF37; font-weight: 800; display: block; }
-
+        .qty-stepper { display: flex; align-items: center; gap: 10px; background: #111111; border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 50px; padding: 4px 5px; flex-shrink: 0; user-select: none; }
+        .qty-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: linear-gradient(135deg, #D4AF37, #B5952F); color: #111111; font-size: 1.05rem; font-weight: 900; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.15s; touch-action: manipulation; }
+        .qty-btn:active { transform: scale(0.88); }
+        .qty-btn.minus-disabled { background: #2a2a2a; color: #666666; }
+        .qty-val { min-width: 18px; text-align: center; font-size: 0.9rem; font-weight: 800; color: #ffffff; }
+        
         .button-group { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; margin-top: 10px; }
-        .buy-btn { color: #fff; padding: 13px 20px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; transition: 0.3s; width: 90%; max-width: 280px; text-transform: uppercase; border: none; }
+        .buy-btn { color: #fff; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; transition: 0.3s; width: 85%; max-width: 250px; text-transform: uppercase; border: none; }
         .btn-tg { background: #0088cc; }
+        .btn-tt { background: #010101; border: 1px solid #fe2c55; }
+        .out-stock-btn { background: #333333 !important; color: #999999 !important; cursor: not-allowed; pointer-events: none; }
     </style>
 </head>
-<body class="locked">
-    <!-- Passcode Lock Overlay -->
-    <div class="lock-overlay" id="lockOverlay">
-        <div class="lock-card" id="lockCard">
-            <div class="lock-badge">VIP Wholesale</div>
-            <div class="lock-title">PULSE RESELLER</div>
-            <p class="lock-sub">လက်ကားဈေးနှုန်းများ ကြည့်ရှုရန် Passcode ရိုက်ထည့်ပါ</p>
-            <input type="password" id="passInput" class="lock-input" placeholder="Enter Passcode..." autocomplete="off">
-            <button class="lock-btn" onclick="checkPass()">ဝင်ရောက်မည်</button>
-            <div class="lock-error" id="lockError"></div>
+<body>
+    <div class="snowarea" id="snowArea"></div>
+    <header><div class="site-title">PULSE PREMIUM</div><div class="search-container">🔍<input type="text" id="searchInput" placeholder="Search 45 apps..." oninput="filterProducts()"></div></header>
+    <div class="welcome-msg">စျေးသက်သာပြီး လိုချင်တာတွေကို တစ်နေရာတည်းမှာ ဝယ်ချင်ရင်တော့ <span style="color:#D4AF37; font-weight:bold;">Pulse Premium</span> ကိုသာ လာခဲ့လိုက်ပါ။</div>
+
+    <div class="cat-tabs-wrap">
+        <div class="cat-tabs">
+            <button class="cat-tab active" onclick="selectCategory('all', this)">All</button>
+            <button class="cat-tab" onclick="selectCategory('vpn', this)">VPN</button>
+            <button class="cat-tab" onclick="selectCategory('data', this)">DATA</button>
+            <button class="cat-tab" onclick="selectCategory('editing', this)">Editing</button>
+            <button class="cat-tab" onclick="selectCategory('ai', this)">AI</button>
+            <button class="cat-tab" onclick="selectCategory('streaming', this)">Streaming</button>
+            <button class="cat-tab" onclick="selectCategory('education', this)">Education</button>
+            <button class="cat-tab" onclick="selectCategory('communication', this)">Communication</button>
+            <button class="cat-tab" onclick="selectCategory('windows', this)">Windows</button>
+            <button class="cat-tab" onclick="selectCategory('social', this)">Social</button>
+            <button class="cat-tab" onclick="selectCategory('gift', this)">Gift Cards</button>
         </div>
     </div>
 
-    <div class="snowarea" id="snowArea"></div>
-    <header>
-        <div class="site-title">PULSE PREMIUM</div>
-        <div class="reseller-pill">VIP RESELLER WHOLESALE</div>
-        <div class="search-container">🔍<input type="text" id="searchInput" placeholder="Search 45 apps..." oninput="filterProducts()"></div>
-    </header>
-    <div class="welcome-msg"><span style="color:#D4AF37; font-weight:bold;">Pulse Reseller</span> လက်ကားဈေးနှုန်းဇယား — ပစ္စည်းရွေးပြီး Telegram မှတစ်ဆင့် တိုက်ရိုက်အော်ဒါတင်နိုင်ပါသည်။ (ငွေဈေးအလိုက် ဈေးနှုန်းအပြောင်းအလဲ ရှိနိုင်ပါသည်)</div>
-    <a href="https://t.me/pulse_premium" target="_blank" class="join-float">DM Admin</a>
-
+    <a href="https://t.me/pulsepremiumservice" target="_blank" class="join-float">Join Telegram</a>
+    
     <main id="mainContent">
-        <h2 class="category-title">1။ VPN</h2>
-        <div class="product-grid">
-            <div class="product-card" onclick="openP('NordVPN','nord.png', [['VPN', [['3 Days Private', '7000 KS'], ['1 Month Private', '13000 KS']]]])"><div class="icon-box"><img src="nord.png"></div><h3>NordVPN</h3></div>
-            <div class="product-card" onclick="openP('ExpressVPN','exp.png', [['VPN', [['5Days', '4500 KS']]]])"><div class="icon-box"><img src="exp.png"></div><h3>ExpressVPN</h3></div>
-            <div class="product-card" onclick="openP('Surfshark','surf.png', [['VPN', [['Phone 2Month', '8500 KS'], ['MacOs 2Month', '10500 KS']]]])"><div class="icon-box"><img src="surf.png"></div><h3>Surfshark</h3></div>
-            <div class="product-card" onclick="openP('HMA VPN','hma.png', [['VPN', [['1Month Private', '11500 KS']]]])"><div class="icon-box"><img src="hma.png"></div><h3>HMA VPN</h3></div>
+        <h2 class="category-title" data-cat="vpn">1။ VPN</h2>
+        <div class="product-grid" data-cat="vpn">
+            <div class="product-card" onclick="openP('NordVPN','nord.png', [['Private', 'VPN', [['3 Days', '5,000 KS'], ['1 Month', '15,000 KS']]]])"><div class="icon-box"><img src="nord.png"></div><h3>NordVPN</h3></div>
+            <div class="product-card" onclick="openP('ExpressVPN','exp.png', [['Premium', 'VPN', [['3 Months', '42,000 KS']]]])"><div class="icon-box"><img src="exp.png"></div><h3>ExpressVPN</h3></div>
+            <div class="product-card" onclick="openP('Surfshark','surf.png', [['Phone', 'VPN', [['3 Months', '11,500 KS']]], ['macOS', 'VPN', [['3 Months', '12,000 KS']]]])"><div class="icon-box"><img src="surf.png"></div><h3>Surfshark</h3></div>
+            <div class="product-card" onclick="openP('HMA VPN','hma.png', [['Private', 'VPN', [['1 Month', '13,000 KS']]]])"><div class="icon-box"><img src="hma.png"></div><h3>HMA VPN</h3></div>
         </div>
 
-        <h2 class="category-title">2။ DATA</h2>
-        <div class="product-grid">
-            <div class="product-card" onclick="openP('ATOM DATA','atom.png', [['ဒေတာ', [['1GB (၁လ)', '1400 KS'], ['24Gb (၁လ)', '14400 KS'], ['130Gb (၁လ)', '26900 KS']]], ['ဖုန်းပြော', [['Anynet 100', '1600 KS'], ['Anynet 150', '2000 KS'], ['Anynet 300', '3800 KS']]], ['Point', [['Atom Point 500', '900 KS']]]])"><div class="icon-box"><img src="atom.png"></div><h3>ATOM DATA</h3></div>
-            <div class="product-card" onclick="openP('MYTEL DATA','mytel.png', [['ဒေတာ', [['1GB (၁လ)', '1200 KS'], ['22Gb+8000min onnet +5000sms', '16300 KS'], ['40Gb+250 onnet+25any', '20700 KS'], ['120GB', '31700 KS']]]])"><div class="icon-box"><img src="mytel.png"></div><h3>MYTEL DATA</h3></div>
-            <div class="product-card" onclick="openP('U9 DATA','u9.png', [['ဒေတာ', [['1GB (၁လ)', '1400 KS'], ['35Gb (၁လ)', '15600 KS'], ['60Gb (၁လ)', '20200 KS'], ['100GB', '24000 KS'], ['150GB', '29800 KS']]], ['ဖုန်းပြော', [['Anynet 45', '1300 KS'], ['Anynet 91', '2200 KS']]]])"><div class="icon-box"><img src="u9.png"></div><h3>U9 DATA</h3></div>
+        <h2 class="category-title" data-cat="data">2။ DATA</h2>
+        <div class="product-grid" data-cat="data">
+            <div class="product-card" onclick="openP('ATOM DATA','atom.png', [['ဒေတာ', 'Data Pack', [['1 GB (3 Days)', '1,500 KS'], ['24 GB + 8000 On-net + 5000 SMS (၁ လ)', '15,000 KS'], ['130 GB (၁ လ)', '31,000 KS']]], ['ဖုန်းပြော', 'Voice Pack', [['Anynet 100', '1,700 KS'], ['Anynet 150', '2,100 KS'], ['Anynet 300', '4,000 KS']]], ['Point', 'Atom Point', [['Atom Point 500', '1,000 KS']]]])"><div class="icon-box"><img src="atom.png"></div><h3>ATOM DATA</h3></div>
+            <div class="product-card" onclick="openP('MYTEL DATA','mytel.png', [['ဒေတာ', 'Data Pack', [['1 GB (၁ လ)', '1,300 KS'], ['15 GB + 8000 Min', '17,000 KS'], ['40 GB + 275 On-net + 25 Anynet', '21,600 KS'], ['120 GB', '33,000 KS']]]])"><div class="icon-box"><img src="mytel.png"></div><h3>MYTEL DATA</h3></div>
+            <div class="product-card" onclick="openP('U9 DATA','u9.png', [['ဒေတာ', 'Data Pack', [['1 GB (၁ လ)', '1,500 KS'], ['35 GB (၁ လ)', '16,200 KS'], ['60 GB (၁ လ)', '21,000 KS'], ['100 GB', '25,000 KS'], ['150 GB', '31,000 KS']]], ['ဖုန်းပြော', 'Voice Pack', [['Anynet 45', '1,400 KS'], ['Anynet 91', '2,300 KS']]]])"><div class="icon-box"><img src="u9.png"></div><h3>U9 DATA</h3></div>
         </div>
 
-        <h2 class="category-title">3။ Editing Apps</h2>
-        <div class="product-grid">
-            <div class="product-card" onclick="openP('CapCut','cap.png', [['Premium', [['1Month Share', '8500 KS'], ['7Day Private', '5000 KS'], ['1Month Private', '19000 KS'], ['3Month Private', '48000 KS'], ['9Month Private', '120000 KS']]]])"><div class="icon-box"><img src="cap.png"></div><h3>CapCut</h3></div>
-            <div class="product-card" onclick="openP('Alight Motion','alight.png', [['Premium', [['9Month Private', '11500 KS'], ['1Year Private', '17500 KS']]]])"><div class="icon-box"><img src="alight.png"></div><h3>Alight Motion</h3></div>
-            <div class="product-card" onclick="openP('Wink','wink.png', [['Premium', [['7Day Private', '6000 KS'], ['1Month Private', '22000 KS']]]])"><div class="icon-box"><img src="wink.png"></div><h3>Wink</h3></div>
-            <div class="product-card" onclick="openP('Meitu','meitu.png', [['Premium', [['Private 1Month', '17000 KS']]]])"><div class="icon-box"><img src="meitu.png"></div><h3>Meitu</h3></div>
-            <div class="product-card" onclick="openP('PicsArt','pics.png', [['Premium', [['3day Private', '2500 KS'], ['1week Private', '5000 KS']]]])"><div class="icon-box"><img src="pics.png"></div><h3>PicsArt</h3></div>
-            <div class="product-card" onclick="openP('Canva','canva.png', [['Pro', [['Private 1Week', '5500 KS'], ['Private 1Month', '10500 KS'], ['Private 3Month', '24500 KS']]]])"><div class="icon-box"><img src="canva.png"></div><h3>Canva</h3></div>
-            <div class="product-card" onclick="openP('VSCO','vsco.png', [['Premium', [['1Year Share', '9500 KS']]]])"><div class="icon-box"><img src="vsco.png"></div><h3>VSCO</h3></div>
-            <div class="product-card" onclick="openP('PhotoRoom','photo.png', [['Premium', [['1Week', '5000 KS']]]])"><div class="icon-box"><img src="photo.png"></div><h3>PhotoRoom</h3></div>
-            <div class="product-card" onclick="openP('Remini','rem.png', [['Premium', [['Private 1Week', '9500 KS']]]])"><div class="icon-box"><img src="rem.png"></div><h3>Remini</h3></div>
-            <div class="product-card" onclick="openP('INSHOT','inshot.png', [['Lifetime', [['Premium', '22000 KS']]]])"><div class="icon-box"><img src="inshot.png"></div><h3>INSHOT</h3></div>
+        <h2 class="category-title" data-cat="editing">3။ Editing Apps</h2>
+        <div class="product-grid" data-cat="editing">
+            <div class="product-card" onclick="openP('CapCut','cap.png', [['Share', 'Pro Subscription', [['1 Month', '10,000 KS']]], ['Private', 'Pro Subscription', [['7 Days', '6,000 KS'], ['1 Month', '22,000 KS'], ['3 Months', '55,000 KS'], ['9 Months', '136,000 KS']]]])"><div class="icon-box"><img src="cap.png"></div><h3>CapCut</h3></div>
+            <div class="product-card" onclick="openP('Alight Motion','alight.png', [['Private', 'Premium', [['9 Months', '13,000 KS'], ['1 Year', '20,000 KS']]]])"><div class="icon-box"><img src="alight.png"></div><h3>Alight Motion</h3></div>
+            <div class="product-card" onclick="openP('Wink','wink.png', [['Share', 'Premium', [['7 Days', '11,500 KS']]], ['Private', 'Premium', [['1 Month', '20,000 KS']]]])"><div class="icon-box"><img src="wink.png"></div><h3>Wink</h3></div>
+            <div class="product-card" onclick="openP('Meitu','meitu.png', [['Private', 'Premium', [['7 Days', '7,500 KS'], ['1 Month', '26,000 KS']]], ['Own Mail', 'Private', [['1 Month', '26,500 KS']]]])"><div class="icon-box"><img src="meitu.png"></div><h3>Meitu</h3></div>
+            <div class="product-card" onclick="openP('PicsArt','pics.png', [['Private', 'Premium', [['7 Days', '5,000 KS']]]])"><div class="icon-box"><img src="pics.png"></div><h3>PicsArt</h3></div>
+            <div class="product-card" onclick="openP('Canva','canva.png', [['Share', 'Pro Subscription', [['1 Month', '4,500 KS']]], ['Own Mail', 'Private Pro', [['1 Month', '10,000 KS'], ['3 Months', '28,000 KS']]]])"><div class="icon-box"><img src="canva.png"></div><h3>Canva</h3></div>
+            <div class="product-card" onclick="openP('VSCO','vsco.png', [['Share', 'Premium', [['1 Year', '11,000 KS']]]])"><div class="icon-box"><img src="vsco.png"></div><h3>VSCO</h3></div>
+            <div class="product-card" onclick="openP('PhotoRoom','photo.png', [['Premium', 'Pro', [['1 Week', '6,000 KS']]]])"><div class="icon-box"><img src="photo.png"></div><h3>PhotoRoom</h3></div>
+            <div class="product-card" onclick="openP('Remini','rem.png', [['Private', 'Premium', [['1 Week', '11,000 KS']]]])"><div class="icon-box"><img src="rem.png"></div><h3>Remini</h3></div>
+            <div class="product-card" onclick="openP('InShot','inshot.png', [['Lifetime', 'Premium', [['Lifetime Pro', '25,000 KS']]]])"><div class="icon-box"><img src="inshot.png"></div><h3>InShot</h3></div>
         </div>
 
-        <h2 class="category-title">4။ AI</h2>
-        <div class="product-grid">
-            <div class="product-card" onclick="openP('ChatGPT Plus','chat.png', [['Premium', [['1Month Private', '105000 KS']]]])"><div class="icon-box"><img src="chat.png"></div><h3>ChatGPT</h3></div>
-            <div class="product-card" onclick="openP('Gemini Pro','gem.png', [['AI', [['Invite 3Month+5000GB', '19000 KS']]]])"><div class="icon-box"><img src="gem.png"></div><h3>Gemini</h3></div>
-            <div class="product-card" onclick="openP('Grammarly','gram.png', [['Premium', [['Share 1Month', '6500 KS']]]])"><div class="icon-box"><img src="gram.png"></div><h3>Grammarly</h3></div>
-            <div class="product-card" onclick="openP('Perplexity','perp.png', [['AI', [['Share 1Month', '9500 KS'], ['Private 1M', '18500 KS']]]])"><div class="icon-box"><img src="perp.png"></div><h3>Perplexity</h3></div>
-            <div class="product-card" onclick="openP('Flow AI','flow.png', [['Premium', [['Private 3Month', '20000 KS']]]])"><div class="icon-box"><img src="flow.png"></div><h3>Flow AI</h3></div>
-            <div class="product-card" onclick="openP('NotebookLM','note.png', [['AI', [['3Month Invite', '15500 KS']]]])"><div class="icon-box"><img src="note.png"></div><h3>NotebookLM</h3></div>
+        <h2 class="category-title" data-cat="ai">4။ AI</h2>
+        <div class="product-grid" data-cat="ai">
+            <div class="product-card" onclick="openP('ChatGPT Plus','chat.png', [['Share', 'ChatGPT Go', [['1 Month', '15,000 KS']]], ['Private', 'ChatGPT Go', [['1 Month', '38,000 KS']]], ['Private', 'ChatGPT Plus', [['1 Month', '120,000 KS']]]])"><div class="icon-box"><img src="chat.png"></div><h3>ChatGPT</h3></div>
+            <div class="product-card" onclick="openP('Gemini Pro','gem.png', [['Invite', 'AI + 5000 GB', [['3 Months', '33,000 KS']]]])"><div class="icon-box"><img src="gem.png"></div><h3>Gemini</h3></div>
+            <div class="product-card" onclick="openP('Grammarly','gram.png', [['Share', 'Premium', [['1 Month', '7,500 KS']]]])"><div class="icon-box"><img src="gram.png"></div><h3>Grammarly</h3></div>
+            <div class="product-card" onclick="openP('Perplexity','perp.png', [['Private', 'AI Pro', [['1 Month', '120,000 KS']]]])"><div class="icon-box"><img src="perp.png"></div><h3>Perplexity</h3></div>
+            <div class="product-card" onclick="openP('Flow AI','flow.png', [['Private', 'Premium', [['3 Months', '32,000 KS']]]])"><div class="icon-box"><img src="flow.png"></div><h3>Flow AI</h3></div>
+            <div class="product-card" onclick="openP('NotebookLM','note.png', [['Invite', 'AI Pro', [['3 Months', '33,000 KS']]]])"><div class="icon-box"><img src="note.png"></div><h3>NotebookLM</h3></div>
         </div>
 
-        <h2 class="category-title">5။ Streaming Apps</h2>
-        <div class="product-grid">
-            <div class="product-card" onclick="openProduct('Netflix','net.png', [['Plan', 'Telegram မှာလာမေးပါ']])"><div class="icon-box"><img src="net.png"></div><h3>Netflix</h3></div>
-            <div class="product-card" onclick="openP('Prime Video','prime.png', [['Movie', [['Share 1Month', '7500 KS'], ['Private 1Month', '11500 KS']]]])"><div class="icon-box"><img src="prime.png"></div><h3>Prime Video</h3></div>
-            <div class="product-card" onclick="openP('Spotify','spo.png', [['Music', [['Private 1Month', '11500 KS'], ['Private 2Month', '22500 KS']]]])"><div class="icon-box"><img src="spo.png"></div><h3>Spotify</h3></div>
-            <div class="product-card" onclick="openP('YouTube','yt.png', [['Premium', [['1Month Private', '10500 KS'], ['3Month Private', '26000 KS']]]])"><div class="icon-box"><img src="yt.png"></div><h3>YouTube</h3></div>
-            <div class="product-card" onclick="openP('Apple Music','apple_music.png', [['Music', [['Invite 1Month', '19000 KS']]]])"><div class="icon-box"><img src="apple_music.png"></div><h3>Apple Music</h3></div>
-            <div class="product-card" onclick="openP('Zoom','zoom.png', [['Office', [['Private 1M', '12000 KS']]]])"><div class="icon-box"><img src="zoom.png"></div><h3>Zoom</h3></div>
-            <div class="product-card" onclick="openP('BSTATION','bs.png', [['Anime', [['Private 1Month', '20000 KS']]]])"><div class="icon-box"><img src="bs.png"></div><h3>BSTATION</h3></div>
-            <div class="product-card" onclick="openP('Crunchyroll','cr.png', [['Premium', [['2Month share', '15500 KS']]]])"><div class="icon-box"><img src="cr.png"></div><h3>Crunchyroll</h3></div>
+        <h2 class="category-title" data-cat="streaming">5။ Streaming Apps</h2>
+        <div class="product-grid" data-cat="streaming">
+            <div class="product-card" onclick="openP('Netflix','net.png', [['1 Profile', 'Premium', [['1 Month', '22,000 KS'], ['2 Months', '42,000 KS'], ['3 Months', '58,000 KS']]]])"><div class="icon-box"><img src="net.png"></div><h3>Netflix</h3></div>
+            <div class="product-card" onclick="openP('Prime Video','prime.png', [['Share', 'Movie', [['1 Month', '8,500 KS']]], ['Private', 'Movie', [['1 Month', '13,000 KS']]]])"><div class="icon-box"><img src="prime.png"></div><h3>Prime Video</h3></div>
+            <div class="product-card" onclick="openP('Spotify','spo.png', [['Private', 'Music', [['1 Month', '13,000 KS'], ['2 Months', '26,000 KS']]]])"><div class="icon-box"><img src="spo.png"></div><h3>Spotify</h3></div>
+            <div class="product-card" onclick="openP('YouTube','yt.png', [['Private', 'Premium', [['1 Month', '12,000 KS'], ['3 Months', '30,000 KS']]]])"><div class="icon-box"><img src="yt.png"></div><h3>YouTube</h3></div>
+            <div class="product-card" onclick="openP('Apple Music','apple_music.png', [['Invite', 'Music', [['1 Month', '22,000 KS']]]])"><div class="icon-box"><img src="apple_music.png"></div><h3>Apple Music</h3></div>
+            <div class="product-card" onclick="openP('Zoom','zoom.png', [['Private', 'Office', [['1 Month', '14,000 KS']]]])"><div class="icon-box"><img src="zoom.png"></div><h3>Zoom</h3></div>
+            <div class="product-card" onclick="openP('Bstation','bs.png', [['Private', 'Anime', [['1 Month', '23,000 KS']]]])"><div class="icon-box"><img src="bs.png"></div><h3>Bstation</h3></div>
+            <div class="product-card" onclick="openP('Crunchyroll','cr.png', [['Share', 'Premium', [['2 Months', '18,000 KS']]]])"><div class="icon-box"><img src="cr.png"></div><h3>Crunchyroll</h3></div>
             <div class="product-card" onclick="openOut('Disney+')"><div class="icon-box"><img src="disney.png"></div><h3>Disney+</h3></div>
             <div class="product-card" onclick="openOut('HBO Max')"><div class="icon-box"><img src="hbo.png"></div><h3>HBO Max</h3></div>
         </div>
 
-        <h2 class="category-title">6။ Education</h2>
-        <div class="product-grid">
-            <div class="product-card" onclick="openP('TradingView','tv.png', [['Stock', [['Private 1Month', '37000 KS']]]])"><div class="icon-box"><img src="tv.png"></div><h3>TradingView</h3></div>
-            <div class="product-card" onclick="openP('Duolingo','duo.png', [['Premium', [['Private 1Month', '10500 KS']]]])"><div class="icon-box"><img src="duo.png"></div><h3>Duolingo</h3></div>
-            <div class="product-card" onclick="openP('SCRIBD','scribd.png', [['Book', [['Private 1Month', '8500 KS']]]])"><div class="icon-box"><img src="scribd.png"></div><h3>SCRIBD</h3></div>
+        <h2 class="category-title" data-cat="education">6။ Education</h2>
+        <div class="product-grid" data-cat="education">
+            <div class="product-card" onclick="openP('TradingView','tv.png', [['Private', 'Stock', [['1 Month', '42,000 KS']]]])"><div class="icon-box"><img src="tv.png"></div><h3>TradingView</h3></div>
+            <div class="product-card" onclick="openP('Duolingo','duo.png', [['Private', 'Premium', [['1 Month', '12,000 KS']]]])"><div class="icon-box"><img src="duo.png"></div><h3>Duolingo</h3></div>
+            <div class="product-card" onclick="openP('Scribd','scribd.png', [['Private', 'Book', [['1 Month', '10,000 KS']]]])"><div class="icon-box"><img src="scribd.png"></div><h3>Scribd</h3></div>
         </div>
 
-        <h2 class="category-title">7။ Communication</h2>
-        <div class="product-grid">
+        <h2 class="category-title" data-cat="communication">7။ Communication</h2>
+        <div class="product-grid" data-cat="communication">
             <div class="product-card" onclick="openP('Telegram Premium','tgp.png', [
-                ['Login Plan', [['1 Month', '21500 KS']]],
-                ['Gift Plan', [['3 Months', '56000 KS'], ['6 Months', '73500 KS'], ['1 YEAR', '132500 KS']]],
-                ['Link Plan', [['3 Months', '55000 KS'], ['6 Months', '72500 KS'], ['1 YEAR', '131500 KS']]]
+                ['Login Plan', 'Official', [['1 Month', '23,000 KS']]],
+                ['Gift Plan', 'No Login', [['3 Months', '59,500 KS'], ['6 Months', '78,000 KS'], ['1 Year', '141,000 KS']]],
+                ['Link Plan', 'No Login', [['3 Months', '58,500 KS'], ['6 Months', '77,000 KS'], ['1 Year', '140,000 KS']]]
             ])"><div class="icon-box"><img src="tgp.png"></div><h3>TG Premium</h3></div>
-            <div class="product-card" onclick="openP('TG Star','tgs.png', [['Stars', [['50 Stars', '3600 KS'], ['100 Stars', '7200 KS'], ['150 Stars', '10800 KS'], ['200 Stars', '14400 KS'], ['250 Stars', '18000 KS'], ['300 Stars', '21600 KS'], ['350 Stars', '25200 KS'], ['400 Stars', '28800 KS'], ['450 Stars', '32400 KS'], ['500 Stars', '36000 KS'], ['550 Stars', '39600 KS'], ['600 Stars', '43200 KS'], ['650 Stars', '46800 KS'], ['700 Stars', '50400 KS'], ['750 Stars', '54000 KS'], ['800 Stars', '57600 KS'], ['850 Stars', '61200 KS'], ['900 Stars', '64800 KS'], ['950 Stars', '68400 KS'], ['1000 Stars', '72000 KS']]]])"><div class="icon-box"><img src="tgs.png"></div><h3>TG Star</h3></div>
-            <div class="product-card" onclick="openP('Discord','dc.png', [['Nitro', [['Nitro Key 1M', '30500 KS']]]])"><div class="icon-box"><img src="dc.png"></div><h3>Discord</h3></div>
+            <div class="product-card" onclick="openP('TG Star','tgs.png', [['Stars', 'Telegram', [['50 Stars', '3,800 KS'], ['100 Stars', '7,600 KS'], ['150 Stars', '11,500 KS'], ['200 Stars', '15,200 KS'], ['250 Stars', '19,000 KS'], ['300 Stars', '22,800 KS'], ['350 Stars', '26,600 KS'], ['400 Stars', '30,400 KS'], ['450 Stars', '34,200 KS'], ['500 Stars', '38,000 KS'], ['550 Stars', '41,800 KS'], ['600 Stars', '45,600 KS'], ['650 Stars', '49,400 KS'], ['700 Stars', '53,200 KS'], ['750 Stars', '57,000 KS'], ['800 Stars', '60,800 KS'], ['850 Stars', '64,600 KS'], ['900 Stars', '68,400 KS'], ['950 Stars', '72,200 KS'], ['1,000 Stars', '76,000 KS']]]])"><div class="icon-box"><img src="tgs.png"></div><h3>TG Star</h3></div>
+            <div class="product-card" onclick="openP('Discord','dc.png', [['Nitro Key', 'Nitro', [['1 Month', '35,000 KS']]]])"><div class="icon-box"><img src="dc.png"></div><h3>Discord</h3></div>
         </div>
 
-        <h2 class="category-title">8။ Windows & Microsoft</h2>
-        <div class="product-grid">
-            <div class="product-card" onclick="openP('Windows Lic','win.png', [['Pro', [['Win 10/11 Pro', '16500 KS']]]])"><div class="icon-box"><img src="win.png"></div><h3>Windows Lic</h3></div>
-            <div class="product-card" onclick="openP('MS 365','m365.png', [['Office', [['OWNMAIL invite 1 Month', '7000 KS']]]])"><div class="icon-box"><img src="m365.png"></div><h3>MS 365</h3></div>
+        <h2 class="category-title" data-cat="windows">8။ Windows & Microsoft</h2>
+        <div class="product-grid" data-cat="windows">
+            <div class="product-card" onclick="openP('Windows Lic','win.png', [['License Key', 'Pro', [['Windows 10/11 Pro', '21,000 KS']]]])"><div class="icon-box"><img src="win.png"></div><h3>Windows Lic</h3></div>
+            <div class="product-card" onclick="openP('MS 365','m365.png', [['Own Mail', 'Invite', [['1 Month', '8,000 KS']]]])"><div class="icon-box"><img src="m365.png"></div><h3>MS 365</h3></div>
         </div>
 
-        <h2 class="category-title">9။ Social & Dating</h2>
-        <div class="product-grid">
+        <h2 class="category-title" data-cat="social">9။ Social & Dating</h2>
+        <div class="product-grid" data-cat="social">
             <div class="product-card" onclick="openOut('Tinder')"><div class="icon-box"><img src="tinder.png"></div><h3>Tinder</h3></div>
         </div>
 
-        <h2 class="category-title">10။ Gift Cards</h2>
-        <div class="product-grid">
-            <div class="product-card" onclick="openP('PlaySafeCard','ps.png', [['Gift', [['1 Card', '2700 KS']]]])"><div class="icon-box"><img src="ps.png"></div><h3>PlaySafeCard</h3></div>
+        <h2 class="category-title" data-cat="gift">10။ Gift Cards</h2>
+        <div class="product-grid" data-cat="gift">
+            <div class="product-card" onclick="openP('PlaySafeCard','ps.png', [['Gift Card', 'Pin', [['1 Card', '3,000 KS']]]])"><div class="icon-box"><img src="ps.png"></div><h3>PlaySafeCard</h3></div>
             <div class="product-card" onclick="openProduct('GPlay Card','gpc.png', [['Gift', 'Telegram မှာလာမေးပါ']])"><div class="icon-box"><img src="gpc.png"></div><h3>GPlay Card</h3></div>
             <div class="product-card" onclick="openProduct('Steam Wallet','steam.png', [['Wallet', 'Telegram မှာလာမေးပါ']])"><div class="icon-box"><img src="steam.png"></div><h3>Steam Wallet</h3></div>
         </div>
     </main>
 
-    <div id="priceModal" class="modal-overlay" onclick="if(event.target === this) closeM()">
+    <div id="priceModal" class="modal-overlay">
         <div class="modal-content">
             <button class="back-btn" onclick="closeM()">← Back</button>
             <img id="detailImg" class="app-main-icon">
             <h2 id="detailName" class="app-name-large"></h2>
-            <p id="selectionText" class="selection-instruction">(ဝယ်ယူမည့်အမျိုးအစားကိုရွေးပါ)</p>
+            <p id="selectionText" class="selection-instruction">(ဝယ်ယူမည့်အမျိုးအစားနှင့် အရေအတွက်ကိုရွေးပါ)</p>
             <div id="modalPriceCategories" style="width:100%;"></div>
             <div class="button-group">
-                <a id="tgLink" href="#" target="_blank" class="buy-btn btn-tg">Telegram ဖြင့် Reseller အော်ဒါတင်မည်</a>
+                <a id="tgLink" href="#" class="buy-btn btn-tg">Telegram ဖြင့် ဝယ်ယူမည်</a>
+                <a id="ttLink" href="https://www.tiktok.com/@pulsepremuimservice" class="buy-btn btn-tt">TikTok ဖြင့် ဝယ်ယူမည်</a>
             </div>
         </div>
     </div>
 
     <script>
-        // Passcode Protection
-        const RESELLER_PASS = "pulsevippp";
-        const lockOverlay = document.getElementById('lockOverlay');
-        const passInput = document.getElementById('passInput');
-        const lockError = document.getElementById('lockError');
-        const lockCard = document.getElementById('lockCard');
-
-        function unlockSite() {
-            lockOverlay.classList.add('hidden');
-            document.body.classList.remove('locked');
-            sessionStorage.setItem('pulse_reseller_unlocked', '1');
-        }
-
-        function checkPass() {
-            if (passInput.value.trim() === RESELLER_PASS) {
-                lockError.innerText = "";
-                unlockSite();
-            } else {
-                lockError.innerText = "Passcode မှားယွင်းနေပါသည်";
-                lockCard.classList.remove('shake');
-                void lockCard.offsetWidth;
-                lockCard.classList.add('shake');
-                passInput.value = "";
-                passInput.focus();
-            }
-        }
-
-        if (sessionStorage.getItem('pulse_reseller_unlocked') === '1') {
-            unlockSite();
-        }
-
-        passInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') checkPass();
-        });
-
         const modal = document.getElementById('priceModal');
         let curApp = ""; let curSel = ""; let curTotalStr = "";
+        let activeCat = "all";
 
         // Snow Effect
-        for (let i = 0; i < 25; i++) {
+        for(let i=0; i<25; i++) {
             let s = document.createElement('div');
             s.className = 'snowflake'; s.innerHTML = '❅';
-            s.style.left = Math.random() * 100 + '%';
-            s.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            s.style.left = Math.random()*100 + '%'; s.style.animationDuration = (Math.random()*5 + 5) + 's';
             document.getElementById('snowArea').appendChild(s);
         }
 
-        // Multiple categories function
+        // Multiple categories function with - 0 + quantity stepper
         function openP(name, img, catData) {
             curApp = name; curSel = ""; curTotalStr = "";
             document.getElementById('detailName').innerText = name;
@@ -276,66 +219,113 @@
             container.innerHTML = "";
 
             catData.forEach(cat => {
+                let hasBadge = cat.length === 3;
+                let catTitle = cat[0];
+                let catBadge = hasBadge ? cat[1] : "";
+                let items = hasBadge ? cat[2] : cat[1];
+
                 let card = document.createElement('div');
                 card.className = 'price-category-card';
-                card.innerHTML = `<div class="price-category-title">${cat[0]}</div>`;
-                cat[1].forEach(item => {
+                card.innerHTML = `<div class="price-category-header"><span class="price-category-title">${catTitle}</span>${catBadge ? `<span class="price-category-badge">${catBadge}</span>` : ''}</div>`;
+
+                items.forEach(item => {
                     let row = document.createElement('div');
                     row.className = 'price-row';
-                    row.innerHTML = `<div class="price-info"><h4>${item[0]}</h4></div><span style="color:#D4AF37; font-weight:800;">${item[1]}</span>`;
+                    row.innerHTML = `
+                        <div class="price-info">
+                            <h4>${item[0]}</h4>
+                            <span class="price-amount">${item[1]}</span>
+                        </div>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn minus-btn minus-disabled" aria-label="Decrease">−</button>
+                            <span class="qty-val">0</span>
+                            <button type="button" class="qty-btn plus-btn" aria-label="Increase">+</button>
+                        </div>
+                    `;
 
-                    let itemStr = `${cat[0]} - ${item[0]} (${item[1]})`;
-                    row.setAttribute('data-item', itemStr);
-
+                    let groupLabel = catBadge ? `${catTitle} (${catBadge})` : catTitle;
                     let itemPriceStr = item[1].replace(/[^0-9]/g, '');
+
+                    row.setAttribute('data-label', `${groupLabel} - ${item[0]}`);
+                    row.setAttribute('data-price-text', item[1]);
                     row.setAttribute('data-price', itemPriceStr);
+                    row.setAttribute('data-qty', '0');
 
-                    row.onclick = function() {
-                        row.classList.toggle('selected');
+                    let minusBtn = row.querySelector('.minus-btn');
+                    let plusBtn = row.querySelector('.plus-btn');
+                    let qtyVal = row.querySelector('.qty-val');
 
-                        let selectedArr = [];
-                        let totalPrice = 0;
-                        let isUnknownPrice = false;
+                    function setQty(newQty) {
+                        if (newQty < 0) newQty = 0;
+                        row.setAttribute('data-qty', String(newQty));
+                        qtyVal.innerText = newQty;
+                        row.classList.toggle('selected', newQty > 0);
+                        minusBtn.classList.toggle('minus-disabled', newQty === 0);
+                        recalcSelection();
+                    }
 
-                        document.querySelectorAll('.price-row.selected').forEach(r => {
-                            selectedArr.push(r.getAttribute('data-item'));
-                            let p = r.getAttribute('data-price');
-                            if (p !== "") {
-                                totalPrice += parseInt(p, 10);
-                            } else {
-                                isUnknownPrice = true;
-                            }
-                        });
-
-                        curSel = selectedArr.join(' + ');
-
-                        if (selectedArr.length > 0) {
-                            let totalMsg = isUnknownPrice ? "Telegram မှာလာမေးပါ" : `${totalPrice.toLocaleString()} KS`;
-                            curTotalStr = totalMsg;
-                            let neonHtml = `<div style="color: #D4AF37; text-shadow: 0 0 12px rgba(212, 175, 55, 0.8); font-size: 1.1rem; font-weight: 900; margin-top: 8px;">စုစုပေါင်း (Reseller) = ${totalMsg}</div>`;
-
-                            document.getElementById('selectionText').innerHTML = `ရွေးချယ်ထားမှု: ${curSel} ${neonHtml}`;
-                            document.getElementById('selectionText').style.color = "#ffffff";
-                        } else {
-                            curTotalStr = "";
-                            document.getElementById('selectionText').innerHTML = "(ဝယ်ယူမည့်အမျိုးအစားကိုရွေးပါ)";
-                            document.getElementById('selectionText').style.color = "#D4AF37";
-                        }
-                        updateLinks();
+                    minusBtn.onclick = function() {
+                        setQty(parseInt(row.getAttribute('data-qty'), 10) - 1);
                     };
+
+                    plusBtn.onclick = function() {
+                        setQty(parseInt(row.getAttribute('data-qty'), 10) + 1);
+                    };
+
                     card.appendChild(row);
                 });
                 container.appendChild(card);
             });
-            document.getElementById('selectionText').innerText = "(ဝယ်ယူမည့်အမျိုးအစားကိုရွေးပါ)";
+
+            document.getElementById('selectionText').innerText = "(ဝယ်ယူမည့်အမျိုးအစားနှင့် အရေအတွက်ကိုရွေးပါ)";
             document.getElementById('selectionText').style.color = "#D4AF37";
             updateLinks();
-            modal.style.display = 'block';
-            setTimeout(() => modal.classList.add('open'), 10);
+            modal.style.display = 'block'; setTimeout(() => modal.classList.add('open'), 10);
         }
 
+        function recalcSelection() {
+            let selectedArr = [];
+            let totalPrice = 0;
+            let isUnknownPrice = false;
+
+            document.querySelectorAll('#modalPriceCategories .price-row').forEach(r => {
+                let qty = parseInt(r.getAttribute('data-qty'), 10) || 0;
+                if (qty <= 0) return;
+
+                let label = r.getAttribute('data-label');
+                let priceText = r.getAttribute('data-price-text');
+                let p = r.getAttribute('data-price');
+
+                if (p !== "") {
+                    let lineTotal = parseInt(p, 10) * qty;
+                    totalPrice += lineTotal;
+                    selectedArr.push(qty > 1 ? `${label} ×${qty} (${lineTotal.toLocaleString()} KS)` : `${label} (${priceText})`);
+                } else {
+                    isUnknownPrice = true;
+                    selectedArr.push(qty > 1 ? `${label} ×${qty} (${priceText})` : `${label} (${priceText})`);
+                }
+            });
+
+            curSel = selectedArr.join(' + ');
+
+            if (selectedArr.length > 0) {
+                let totalMsg = isUnknownPrice ? "Telegram မှာလာမေးပါ" : `${totalPrice.toLocaleString()} KS`;
+                curTotalStr = totalMsg;
+                let neonHtml = `<div style="color: #D4AF37; text-shadow: 0 0 12px rgba(212, 175, 55, 0.8); font-size: 1.1rem; font-weight: 900; margin-top: 8px;">စုစုပေါင်း = ${totalMsg}</div>`;
+
+                document.getElementById('selectionText').innerHTML = `ရွေးချယ်ထားမှု: ${curSel} ${neonHtml}`;
+                document.getElementById('selectionText').style.color = "#ffffff";
+            } else {
+                curTotalStr = "";
+                document.getElementById('selectionText').innerText = "(ဝယ်ယူမည့်အမျိုးအစားနှင့် အရေအတွက်ကိုရွေးပါ)";
+                document.getElementById('selectionText').style.color = "#D4AF37";
+            }
+            updateLinks();
+        }
+
+        // Simple open function
         function openProduct(name, img, options) {
-            openP(name, img, [['Options', options]]);
+            openP(name, img, [['Options', 'Inquiry', options]]);
         }
 
         function openOut(name) {
@@ -346,31 +336,49 @@
             let msg = "";
             if (curSel) {
                 if (curTotalStr && curTotalStr !== "Telegram မှာလာမေးပါ") {
-                    msg = `[RESELLER ORDER]\nပစ္စည်း - ${curApp}\nရွေးချယ်မှု - ${curSel}\nစုစုပေါင်း - ${curTotalStr}`;
+                    msg = `ဝယ်ယူလိုပါသည်\nပစ္စည်း - ${curApp}\nရွေးချယ်မှု - ${curSel}\nစုစုပေါင်း - ${curTotalStr}`;
                 } else {
-                    msg = `[RESELLER ORDER]\nပစ္စည်း - ${curApp}\nရွေးချယ်မှု - ${curSel}`;
+                    msg = `${curApp} ၏ ${curSel} ကို ဝယ်ယူလိုပါသည်၊၊`;
                 }
             } else {
-                msg = `[RESELLER ORDER] ${curApp} လက်ကားဈေး စုံစမ်းလိုပါသည်၊၊`;
+                msg = `${curApp} စုံစမ်းလိုပါသည်၊၊`;
             }
             document.getElementById('tgLink').href = `https://t.me/pulse_premium?text=${encodeURIComponent(msg)}`;
         }
 
-        function closeM() {
-            modal.classList.remove('open');
-            setTimeout(() => modal.style.display = 'none', 400);
+        function closeM() { modal.classList.remove('open'); setTimeout(() => modal.style.display = 'none', 400); }
+
+        function selectCategory(cat, btn) {
+            activeCat = cat;
+            document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('searchInput').value = "";
+            filterProducts();
         }
 
         function filterProducts() {
-            let q = document.getElementById('searchInput').value.toLowerCase();
-            document.querySelectorAll('.product-card').forEach(card => {
-                let name = card.querySelector('h3').innerText.toLowerCase();
-                card.style.display = name.includes(q) ? 'block' : 'none';
-            });
+            let q = document.getElementById('searchInput').value.trim().toLowerCase();
             document.querySelectorAll('.category-title').forEach(title => {
                 let grid = title.nextElementSibling;
-                let hasVisible = Array.from(grid.children).some(c => c.style.display !== 'none');
+                let cat = title.getAttribute('data-cat');
+                let catMatch = (q !== '') || (activeCat === 'all') || (cat === activeCat);
+
+                if (!catMatch) {
+                    title.style.display = 'none';
+                    grid.style.display = 'none';
+                    return;
+                }
+
+                let hasVisible = false;
+                Array.from(grid.children).forEach(card => {
+                    let name = card.querySelector('h3').innerText.toLowerCase();
+                    let match = name.includes(q);
+                    card.style.display = match ? 'block' : 'none';
+                    if (match) hasVisible = true;
+                });
+
                 title.style.display = hasVisible ? 'block' : 'none';
+                grid.style.display = hasVisible ? 'grid' : 'none';
             });
         }
     </script>
