@@ -8,72 +8,171 @@
     <link rel="apple-touch-icon" href="IMG_0318.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: #111111; color: #ffffff; min-height: 100vh; position: relative; overflow-x: hidden; }
-        .snowarea { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; filter: blur(2px); }
-        .snowflake { color: rgba(212, 175, 55, 0.3); font-size: 1.2em; position: absolute; top: -10%; animation: fall 10s linear infinite, shake 3s ease-in-out infinite; }
-        @keyframes fall { 0% { top: -10%; } 100% { top: 100%; } }
-        @keyframes shake { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(30px); } }
-        header { position: sticky; top: 0; background: rgba(17, 17, 17, 0.98); backdrop-filter: blur(12px); padding: 15px 20px; z-index: 100; border-bottom: 1px solid rgba(212,175,55,0.1); text-align: center; }
-        .site-title { font-size: 1.6rem; font-weight: 800; color: #D4AF37; text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
-        .search-container { display: flex; align-items: center; background: #0a0a0a; border-radius: 12px; padding: 10px 15px; border: 1px solid rgba(255,255,255,0.05); max-width: 500px; margin: 0 auto; }
+        body { background-color: #0b0e0d; color: #ffffff; min-height: 100vh; position: relative; overflow-x: hidden; }
+        body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle at 12% 8%, rgba(193, 18, 31, 0.18), transparent 40%), radial-gradient(circle at 88% 12%, rgba(27, 94, 58, 0.2), transparent 42%), radial-gradient(circle at 50% 92%, rgba(212, 175, 55, 0.1), transparent 48%); }
+
+        /* Christmas Snowfall */
+        .snowarea { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+        .snowflake { color: rgba(255, 255, 255, 0.72); text-shadow: 0 0 6px rgba(255, 255, 255, 0.45); font-size: 1em; position: absolute; top: -10%; animation: fall 10s linear infinite, shake 3.5s ease-in-out infinite; will-change: transform, top; }
+        .snowflake.gold-flake { color: rgba(212, 175, 55, 0.78); text-shadow: 0 0 8px rgba(212, 175, 55, 0.55); }
+        @keyframes fall { 0% { top: -10%; } 100% { top: 105%; } }
+        @keyframes shake { 0%, 100% { transform: translateX(0px) rotate(0deg); } 50% { transform: translateX(26px) rotate(18deg); } }
+
+        /* Christmas Header & Fairy Lights */
+        header { position: sticky; top: 0; background: linear-gradient(180deg, rgba(16, 12, 13, 0.98), rgba(11, 16, 14, 0.96)); backdrop-filter: blur(14px); padding: 18px 20px 14px 20px; z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.25); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55); text-align: center; }
+        .xmas-lights { position: absolute; top: 0; left: 0; right: 0; height: 14px; display: flex; justify-content: space-around; align-items: flex-start; padding: 0 8px; pointer-events: none; overflow: hidden; border-top: 2px solid rgba(212, 175, 55, 0.22); }
+        .xmas-bulb { width: 7px; height: 10px; border-radius: 50% 50% 60% 60%; margin-top: 1px; animation: xmasTwinkle 2.2s ease-in-out infinite; }
+        .xmas-bulb.red { background: #ef233c; box-shadow: 0 0 9px 2px rgba(239, 35, 60, 0.85); }
+        .xmas-bulb.gold { background: #ffd166; box-shadow: 0 0 9px 2px rgba(255, 209, 102, 0.85); }
+        .xmas-bulb.green { background: #2ec4b6; box-shadow: 0 0 9px 2px rgba(46, 196, 182, 0.8); }
+        @keyframes xmasTwinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.84); } }
+
+        .site-title { font-size: 1.55rem; font-weight: 800; color: #D4AF37; text-shadow: 0 0 18px rgba(212, 175, 55, 0.5), 0 0 6px rgba(193, 18, 31, 0.45); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; }
+        .site-title::before { content: "🎄 "; font-size: 1.25rem; letter-spacing: 0; }
+        .site-title::after { content: " ✨"; font-size: 1.15rem; letter-spacing: 0; }
+        .xmas-tag { display: inline-block; font-size: 0.64rem; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #f7e19c; background: linear-gradient(135deg, rgba(193, 18, 31, 0.32), rgba(22, 101, 52, 0.32)); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 50px; padding: 3px 12px; margin-bottom: 10px; }
+
+        .search-container { display: flex; align-items: center; background: #0c110f; border-radius: 12px; padding: 10px 15px; border: 1px solid rgba(212, 175, 55, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); max-width: 500px; margin: 0 auto; }
         .search-container input { background: transparent; border: none; color: #fff; width: 100%; outline: none; margin-left: 10px; font-size: 0.95rem; }
-        .welcome-msg { max-width: 500px; margin: 20px auto 5px auto; text-align: center; padding: 0 25px; font-size: 0.82rem; line-height: 1.5; color: #999999; }
+        .welcome-msg { max-width: 500px; margin: 18px auto 6px auto; text-align: center; padding: 0 25px; font-size: 0.82rem; line-height: 1.5; color: #b5bdb9; position: relative; z-index: 2; }
 
         /* Category Tabs */
         .cat-tabs-wrap { max-width: 800px; margin: 14px auto 4px auto; padding: 0 20px; position: relative; z-index: 2; }
         .cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
         .cat-tabs::-webkit-scrollbar { display: none; }
-        .cat-tab { flex: 0 0 auto; background: #1a1a1a; color: #cccccc; border: 1px solid rgba(212, 175, 55, 0.22); padding: 7px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.2s; white-space: nowrap; }
-        .cat-tab.active { background: linear-gradient(135deg, #D4AF37, #B5952F); color: #111111; border-color: #D4AF37; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3); }
+        .cat-tab { flex: 0 0 auto; background: #141a17; color: #d6dcd8; border: 1px solid rgba(212, 175, 55, 0.24); padding: 7px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.2s; white-space: nowrap; }
+        .cat-tab.active { background: linear-gradient(135deg, #c1121f, #8b0d16); color: #ffffff; border-color: #D4AF37; box-shadow: 0 4px 14px rgba(193, 18, 31, 0.45), 0 0 8px rgba(212, 175, 55, 0.3); }
 
-        main { padding: 10px 20px; position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding-bottom: 90px; }
-        .category-title { font-size: 0.85rem; color: #D4AF37; text-transform: uppercase; margin: 25px 0 15px 0; font-weight: 700; border-left: 4px solid #D4AF37; padding-left: 12px; letter-spacing: 1.5px; }
+        main { padding: 10px 20px; position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding-bottom: 90px; transition: padding-bottom 0.2s; }
+        body.cart-active main { padding-bottom: 165px; }
+        .category-title { font-size: 0.85rem; color: #f0d06b; text-transform: uppercase; margin: 25px 0 15px 0; font-weight: 800; border-left: 4px solid #c1121f; padding-left: 12px; letter-spacing: 1.5px; text-shadow: 0 0 10px rgba(212, 175, 55, 0.25); }
+        .category-title::before { content: "❄ "; color: #e2e8f0; font-size: 0.8rem; }
         .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 15px 10px; justify-content: center; justify-items: center; }
-        .product-card { text-align: center; cursor: pointer; transition: 0.2s; width: 90px; border-radius: 15px; padding: 5px; }
-        .product-card:active { transform: scale(0.92); box-shadow: 0 0 15px #D4AF37; background: rgba(212, 175, 55, 0.1); }
-        .icon-box { background-color: #1f1f1f; border-radius: 22px; padding: 12px; width: 82px; height: 82px; margin: 0 auto 8px auto; border: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .product-card { text-align: center; cursor: pointer; transition: 0.2s; width: 90px; border-radius: 15px; padding: 5px; position: relative; }
+        .product-card:active { transform: scale(0.92); box-shadow: 0 0 16px rgba(212, 175, 55, 0.65); background: rgba(193, 18, 31, 0.14); }
+        .icon-box { background: linear-gradient(180deg, #1b221e 0%, #141716 100%); border-radius: 22px; padding: 12px; width: 82px; height: 82px; margin: 0 auto 8px auto; border: 1px solid rgba(212, 175, 55, 0.18); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), 0 6px 14px rgba(0, 0, 0, 0.35); display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .icon-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
-        .product-card h3 { font-size: 0.65rem; color: #E0E0E0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
-        .join-float { position: fixed; bottom: 25px; right: 20px; background: linear-gradient(135deg, #D4AF37, #B5952F); color: #111111 !important; padding: 12px 22px; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 0.85rem; box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4); z-index: 2000; transition: 0.3s; display: inline-block; text-align: center; }
+        .card-cart-badge { position: absolute; top: 2px; right: 2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 50px; background: linear-gradient(135deg, #c1121f, #8b0d16); color: #ffffff; border: 1.5px solid #D4AF37; font-size: 0.68rem; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(193, 18, 31, 0.65); z-index: 2; }
+        .product-card h3 { font-size: 0.65rem; color: #edf2ef; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
+        .join-float { position: fixed; bottom: 25px; right: 20px; background: linear-gradient(135deg, #c1121f, #8b0d16); color: #ffffff !important; border: 1.5px solid #D4AF37; padding: 11px 20px; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 0.85rem; box-shadow: 0 10px 25px rgba(193, 18, 31, 0.45), 0 0 12px rgba(212, 175, 55, 0.3); z-index: 2000; transition: bottom 0.25s, transform 0.2s; display: inline-block; text-align: center; }
+        .join-float::before { content: "🎄 "; }
+        body.cart-active .join-float { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
         
-        /* Modal Style - Fixed Logo Centering */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 3000; overflow-y: auto; }
-        .modal-content { width: 95%; max-width: 450px; margin: 40px auto; padding: 30px 15px; background: #111111; border-radius: 35px; border: 1px solid rgba(212,175,55,0.2); box-shadow: 0 30px 60px rgba(0,0,0,0.8); opacity: 0; transform: translateY(20px); transition: 0.3s ease-out; display: flex; flex-direction: column; align-items: center; }
+        /* Modal Style - Christmas Luxury */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(4, 8, 6, 0.86); backdrop-filter: blur(8px); z-index: 3000; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .modal-content { width: 95%; max-width: 450px; margin: 40px auto; padding: 30px 15px; background: linear-gradient(180deg, #131816 0%, #0e1010 100%); border-radius: 35px; border: 1px solid rgba(212, 175, 55, 0.32); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), 0 30px 60px rgba(0, 0, 0, 0.85); opacity: 0; transform: translateY(20px); transition: 0.3s ease-out; display: flex; flex-direction: column; align-items: center; }
+        body.cart-active #priceModal .modal-content { margin-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
         .modal-overlay.open .modal-content { opacity: 1; transform: translateY(0); }
-        .back-btn { background: #1f1f1f; border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; cursor: pointer; align-self: flex-start; margin-bottom: 15px; }
+        .back-btn { background: #1a211e; border: 1px solid rgba(212, 175, 55, 0.25); color: #fff; padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; cursor: pointer; align-self: flex-start; margin-bottom: 15px; transition: 0.2s; }
+        .back-btn:active { transform: scale(0.95); }
         
-        .app-main-icon { width: 110px; height: 110px; border-radius: 28px; border: 3px solid rgba(212,175,55,0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.4); margin: 0 auto 15px auto; display: block; }
+        .app-main-icon { width: 110px; height: 110px; border-radius: 28px; border: 3px solid rgba(212, 175, 55, 0.45); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 18px rgba(193, 18, 31, 0.25); margin: 0 auto 15px auto; display: block; object-fit: contain; background: #171d1a; padding: 8px; }
         .app-name-large { font-size: 1.5rem; font-weight: 800; margin-bottom: 5px; color: #fff; text-align: center; }
-        .selection-instruction { font-size: 0.72rem; color: #D4AF37; margin-bottom: 25px; font-weight: 500; text-align: center; line-height: 1.5; }
+        .selection-instruction { font-size: 0.72rem; color: #f0d06b; margin-bottom: 25px; font-weight: 500; text-align: center; line-height: 1.5; }
         
         /* Categorized Plan Card & Quantity Stepper */
-        .price-category-card { background: #0a0a0a; border-radius: 22px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(212,175,55,0.12); text-align: left; width: 100%; }
+        .price-category-card { background: #0a0e0c; border-radius: 22px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(212, 175, 55, 0.18); text-align: left; width: 100%; }
         .price-category-header { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; flex-wrap: wrap; }
         .price-category-title { color: #ffffff; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.3px; }
-        .price-category-badge { background: rgba(212, 175, 55, 0.16); color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.35); font-size: 0.68rem; font-weight: 700; padding: 3px 10px; border-radius: 8px; }
-        .price-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #1a1a1a; padding: 14px 15px; border-radius: 15px; margin-bottom: 9px; border: 1.5px solid rgba(255,255,255,0.04); transition: 0.25s; }
+        .price-category-badge { background: rgba(193, 18, 31, 0.22); color: #f7d774; border: 1px solid rgba(212, 175, 55, 0.4); font-size: 0.68rem; font-weight: 700; padding: 3px 10px; border-radius: 8px; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #161c19; padding: 14px 15px; border-radius: 15px; margin-bottom: 9px; border: 1.5px solid rgba(255, 255, 255, 0.05); transition: 0.25s; }
         .price-row:last-child { margin-bottom: 0; }
-        .price-row.selected { border-color: #D4AF37; background: rgba(212, 175, 55, 0.12); }
+        .price-row.selected { border-color: #D4AF37; background: linear-gradient(135deg, rgba(193, 18, 31, 0.18), rgba(212, 175, 55, 0.12)); }
         .price-info { flex: 1; min-width: 0; }
         .price-info h4 { font-size: 0.9rem; color: #fff; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
-        .price-amount { font-size: 0.98rem; color: #D4AF37; font-weight: 800; display: block; }
+        .price-amount { font-size: 0.98rem; color: #f0d06b; font-weight: 800; display: block; }
 
-        .qty-stepper { display: flex; align-items: center; gap: 10px; background: #111111; border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 50px; padding: 4px 5px; flex-shrink: 0; user-select: none; }
+        .qty-stepper { display: flex; align-items: center; gap: 10px; background: #0d1210; border: 1px solid rgba(212, 175, 55, 0.32); border-radius: 50px; padding: 4px 5px; flex-shrink: 0; user-select: none; }
         .qty-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: linear-gradient(135deg, #D4AF37, #B5952F); color: #111111; font-size: 1.05rem; font-weight: 900; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.15s; touch-action: manipulation; }
         .qty-btn:active { transform: scale(0.88); }
-        .qty-btn.minus-disabled { background: #2a2a2a; color: #666666; }
+        .qty-btn.minus-disabled { background: #262c29; color: #666e6a; }
         .qty-val { min-width: 18px; text-align: center; font-size: 0.9rem; font-weight: 800; color: #ffffff; }
         
-        .button-group { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; margin-top: 10px; }
-        .buy-btn { color: #fff; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; transition: 0.3s; width: 85%; max-width: 250px; text-transform: uppercase; border: none; }
-        .btn-tg { background: #0088cc; }
-        .btn-tt { background: #010101; border: 1px solid #fe2c55; }
+        /* Modal Footer Info & Minimal Links */
+        .modal-footer-info { width: 100%; margin-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+        .inquiry-tg-btn { display: none; width: 100%; background: linear-gradient(135deg, #c1121f, #8b0d16); color: #ffffff; border: 1.5px solid #D4AF37; border-radius: 13px; padding: 12px 18px; font-size: 0.85rem; font-weight: 900; text-decoration: none; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 6px 18px rgba(193, 18, 31, 0.4); transition: 0.2s; }
+        .inquiry-tg-btn:active { transform: scale(0.97); }
+        .delivery-note { width: 100%; background: linear-gradient(135deg, rgba(22, 101, 52, 0.18), rgba(212, 175, 55, 0.1)); border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 12px; padding: 10px 14px; font-size: 0.74rem; color: #f0d784; font-weight: 600; line-height: 1.45; }
+        .contact-minimal { font-size: 0.76rem; color: #96a19b; line-height: 1.5; margin-top: 2px; }
+        .contact-minimal a { color: #f0d06b; text-decoration: none; font-weight: 700; border-bottom: 1px solid rgba(212, 175, 55, 0.48); padding-bottom: 1px; margin: 0 3px; transition: 0.2s; }
+        .contact-minimal a:active { opacity: 0.7; }
         .out-stock-btn { background: #333333 !important; color: #999999 !important; cursor: not-allowed; pointer-events: none; }
+
+        /* Sticky Bottom Cart Bar & Expandable Drawer */
+        .cart-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); z-index: 3400; backdrop-filter: blur(2px); opacity: 0; visibility: hidden; pointer-events: none; transition: 0.2s ease-out; }
+        .cart-drawer-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+        .cart-drawer { position: fixed; left: 0; right: 0; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); max-width: 520px; margin: 0 auto; width: calc(100% - 20px); max-height: 55vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #121715; border: 1px solid rgba(212, 175, 55, 0.36); border-radius: 22px; padding: 14px; box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.85); z-index: 3450; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(18px); transition: 0.22s ease-out; }
+        .cart-drawer.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+        .cart-drawer-title { font-size: 0.82rem; font-weight: 800; color: #f0d06b; margin-bottom: 10px; padding-left: 8px; border-left: 3px solid #c1121f; }
+        .cart-drawer-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #1a211e; border: 1px solid rgba(212, 175, 55, 0.12); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+        .cart-drawer-item:last-child { margin-bottom: 0; }
+        .cart-drawer-info { flex: 1; min-width: 0; }
+        .cart-drawer-app { font-size: 0.82rem; font-weight: 800; color: #fff; margin-bottom: 2px; }
+        .cart-drawer-sub { font-size: 0.7rem; color: #bdbdbd; line-height: 1.3; margin-bottom: 3px; }
+        .cart-drawer-price { font-size: 0.78rem; font-weight: 800; color: #f0d06b; }
+        .drawer-stepper { display: flex; align-items: center; gap: 6px; background: #0e1210; border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 50px; padding: 3px 4px; flex-shrink: 0; }
+        .drawer-stepper .qty-btn { width: 24px; height: 24px; font-size: 0.95rem; }
+        .drawer-stepper .qty-val { font-size: 0.8rem; min-width: 14px; }
+
+        .cart-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; background: rgba(14, 18, 16, 0.97); backdrop-filter: blur(14px); border-top: 1.5px solid rgba(212, 175, 55, 0.42); padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)) 14px; z-index: 3500; box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.75), 0 -2px 14px rgba(193, 18, 31, 0.2); }
+        .cart-bar.visible { display: block; }
+        .cart-bar-inner { max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .cart-bar-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; background: transparent; border: none; color: #fff; text-align: left; padding: 2px 0; }
+        .cart-chevron { width: 30px; height: 30px; border-radius: 10px; background: #1a211e; border: 1px solid rgba(212, 175, 55, 0.34); color: #f0d06b; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; flex-shrink: 0; transition: transform 0.2s; }
+        .cart-bar.drawer-open .cart-chevron { transform: rotate(180deg); }
+        .cart-bar-text { min-width: 0; }
+        .cart-bar-total { font-size: 0.88rem; font-weight: 800; color: #f0d06b; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cart-bar-count { font-size: 0.72rem; color: #cccccc; font-weight: 600; margin-top: 1px; }
+        .cart-bar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .cart-btn-clear { background: #1d2421; color: #e0e0e0; border: 1px solid rgba(255, 255, 255, 0.16); padding: 10px 13px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.15s; }
+        .cart-btn-clear:active { transform: scale(0.95); background: #2b332f; }
+        .cart-btn-checkout { background: linear-gradient(135deg, #D4AF37, #B5952F); color: #111111; border: none; padding: 10px 15px; border-radius: 12px; font-size: 0.8rem; font-weight: 900; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.42); transition: 0.15s; }
+        .cart-btn-checkout:active { transform: scale(0.95); }
+
+        /* Checkout Modal */
+        #checkoutModal { z-index: 4000; }
+        .checkout-title { font-size: 1.35rem; font-weight: 800; color: #f0d06b; text-align: center; margin-bottom: 4px; text-shadow: 0 0 12px rgba(212, 175, 55, 0.4); }
+        .checkout-title::before { content: "🎁 "; font-size: 1.15rem; }
+        .checkout-subtitle { font-size: 0.74rem; color: #a8b2ad; text-align: center; margin-bottom: 18px; line-height: 1.45; }
+        .checkout-card { background: #0a0e0c; border-radius: 22px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(212, 175, 55, 0.2); width: 100%; }
+        .checkout-card-title { font-size: 0.82rem; font-weight: 800; color: #f0d06b; margin-bottom: 12px; border-left: 3px solid #c1121f; padding-left: 9px; letter-spacing: 0.4px; }
+        .co-item-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        .co-item-row:last-child { border-bottom: none; padding-bottom: 4px; }
+        .co-item-left { flex: 1; min-width: 0; }
+        .co-item-name { font-size: 0.86rem; font-weight: 700; color: #ffffff; margin-bottom: 2px; line-height: 1.35; }
+        .co-item-meta { font-size: 0.72rem; color: #a8b2ad; line-height: 1.35; }
+        .co-qty-pill { display: inline-block; background: rgba(193, 18, 31, 0.25); color: #f7d774; border: 1px solid rgba(212, 175, 55, 0.4); font-size: 0.68rem; font-weight: 800; padding: 1px 6px; border-radius: 6px; margin-left: 5px; }
+        .co-item-price { font-size: 0.86rem; font-weight: 800; color: #f0d06b; white-space: nowrap; flex-shrink: 0; }
+        .co-total-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 12px; border-top: 1px dashed rgba(212, 175, 55, 0.45); }
+        .co-total-label { font-size: 0.92rem; font-weight: 800; color: #ffffff; }
+        .co-total-amount { font-size: 1.15rem; font-weight: 900; color: #f0d06b; text-shadow: 0 0 12px rgba(212, 175, 55, 0.55); }
+
+        .pay-note { font-size: 0.72rem; color: #b5bdb9; line-height: 1.45; margin-bottom: 12px; }
+        .pay-option { display: flex; align-items: center; gap: 12px; background: #161c19; border: 1.5px solid rgba(255, 255, 255, 0.07); border-radius: 16px; padding: 12px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+        .pay-option:last-child { margin-bottom: 0; }
+        .pay-option.selected { border-color: #D4AF37; background: linear-gradient(135deg, rgba(193, 18, 31, 0.16), rgba(212, 175, 55, 0.1)); }
+        .pay-logo-box { width: 52px; height: 52px; border-radius: 13px; background: #ffffff; padding: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+        .pay-logo-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 9px; }
+        .pay-details { flex: 1; min-width: 0; }
+        .pay-method-name { font-size: 0.76rem; font-weight: 800; color: #f0d06b; margin-bottom: 2px; }
+        .pay-phone { font-size: 0.98rem; font-weight: 800; color: #ffffff; letter-spacing: 0.5px; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+        .pay-acc-name { font-size: 0.74rem; color: #cccccc; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .copy-btn { background: #212925; color: #f0d06b; border: 1px solid rgba(212, 175, 55, 0.42); border-radius: 10px; padding: 8px 11px; font-size: 0.72rem; font-weight: 800; cursor: pointer; flex-shrink: 0; white-space: nowrap; transition: 0.18s; }
+        .copy-btn:active { transform: scale(0.94); }
+        .copy-btn.copied { background: linear-gradient(135deg, #D4AF37, #B5952F); color: #111111; border-color: #D4AF37; }
+
+        .checkout-send-btn { width: 100%; background: linear-gradient(135deg, #0088cc, #006da6); color: #ffffff; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 14px; padding: 14px 20px; font-size: 0.92rem; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 8px 22px rgba(0, 136, 204, 0.35); transition: 0.2s; margin-top: 4px; }
+        .checkout-send-btn:active { transform: scale(0.98); }
     </style>
 </head>
 <body>
     <div class="snowarea" id="snowArea"></div>
-    <header><div class="site-title">PULSE PREMIUM</div><div class="search-container">🔍<input type="text" id="searchInput" placeholder="Search 45 apps..." oninput="filterProducts()"></div></header>
+    <header>
+        <div class="xmas-lights" id="xmasLights"></div>
+        <div class="site-title">PULSE PREMIUM</div>
+        <div class="xmas-tag">❄ Merry Christmas ❄</div>
+        <div class="search-container">🔍<input type="text" id="searchInput" placeholder="Search 45 apps..." oninput="filterProducts()"></div>
+    </header>
     <div class="welcome-msg">စျေးသက်သာပြီး လိုချင်တာတွေကို တစ်နေရာတည်းမှာ ဝယ်ချင်ရင်တော့ <span style="color:#D4AF37; font-weight:bold;">Pulse Premium</span> ကိုသာ လာခဲ့လိုက်ပါ။</div>
 
     <div class="cat-tabs-wrap">
@@ -185,6 +284,7 @@
         </div>
     </main>
 
+    <!-- Product Price Modal -->
     <div id="priceModal" class="modal-overlay">
         <div class="modal-content">
             <button class="back-btn" onclick="closeM()">← Back</button>
@@ -192,137 +292,614 @@
             <h2 id="detailName" class="app-name-large"></h2>
             <p id="selectionText" class="selection-instruction">(ဝယ်ယူမည့်အမျိုးအစားနှင့် အရေအတွက်ကိုရွေးပါ)</p>
             <div id="modalPriceCategories" style="width:100%;"></div>
-            <div class="button-group">
-                <a id="tgLink" href="#" class="buy-btn btn-tg">Telegram ဖြင့် ဝယ်ယူမည်</a>
-                <a id="ttLink" href="https://www.tiktok.com/@pulsepremuimservice" class="buy-btn btn-tt">TikTok ဖြင့် ဝယ်ယူမည်</a>
+            <div class="modal-footer-info">
+                <a id="inquiryTgBtn" href="#" target="_blank" class="inquiry-tg-btn">Telegram မှာ ဈေးမေးရန်</a>
+                <div class="delivery-note">⚡ ငွေလွှဲပြီး မိနစ်အနည်းငယ်အတွင်း Acc ပို့ပေးပါသည်</div>
+                <div class="contact-minimal">မေးစရာရှိပါက — <a id="tgLink" href="#" target="_blank">Telegram</a> · <a id="ttLink" href="https://www.tiktok.com/@pulsepremiumservice" target="_blank">TikTok</a></div>
             </div>
+        </div>
+    </div>
+
+    <!-- Cart Expandable Drawer -->
+    <div id="cartDrawerBackdrop" class="cart-drawer-backdrop" onclick="toggleCartDrawer(false)"></div>
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-drawer-title">ရွေးချယ်ထားသော ပစ္စည်းများ</div>
+        <div id="cartDrawerList"></div>
+    </div>
+
+    <!-- Sticky Bottom Cart Bar -->
+    <div id="cartBar" class="cart-bar">
+        <div class="cart-bar-inner">
+            <button type="button" class="cart-bar-left" onclick="toggleCartDrawer()">
+                <span class="cart-chevron">▲</span>
+                <div class="cart-bar-text">
+                    <div id="cartBarTotal" class="cart-bar-total">စုစုပေါင်း: 0 KS</div>
+                    <div id="cartBarCount" class="cart-bar-count">0 ခု ရွေးထားသည်</div>
+                </div>
+            </button>
+            <div class="cart-bar-actions">
+                <button type="button" class="cart-btn-clear" onclick="clearCart()">ဖျက်မည်</button>
+                <button type="button" class="cart-btn-checkout" onclick="openCheckout()">ငွေရှင်းမည်</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="back-btn" onclick="closeCheckout()">← Back</button>
+            <h2 class="checkout-title">ငွေရှင်းရန်</h2>
+            <p class="checkout-subtitle">မှာယူထားသည့် ပစ္စည်းများကို စစ်ဆေးပြီး ငွေလွှဲပေးပါ</p>
+
+            <div class="checkout-card">
+                <div class="checkout-card-title">မှာယူထားသော ပစ္စည်းများ</div>
+                <div id="checkoutItemList"></div>
+                <div class="co-total-row">
+                    <span class="co-total-label">စုစုပေါင်း</span>
+                    <span id="checkoutGrandTotal" class="co-total-amount">0 KS</span>
+                </div>
+            </div>
+
+            <div class="checkout-card">
+                <div class="checkout-card-title">ငွေလွှဲရန် အကောင့်များ</div>
+                <p class="pay-note">အောက်ပါအကောင့်တစ်ခုခုသို့ ငွေလွှဲပြီး ပြေစာ Screenshot ပို့ပေးပါ။</p>
+
+                <div class="pay-option" id="payKpay" onclick="selectPayment('KPay')">
+                    <div class="pay-logo-box"><img src="kpay.png" alt="KPay"></div>
+                    <div class="pay-details">
+                        <div class="pay-method-name">KPay</div>
+                        <div class="pay-phone">09760888035</div>
+                        <div class="pay-acc-name">Naing Myo Kyaw</div>
+                    </div>
+                    <button type="button" class="copy-btn" data-label="ကူးမည်" onclick="copyPayNum('09760888035', this, 'KPay', event)">ကူးမည်</button>
+                </div>
+
+                <div class="pay-option" id="payWave" onclick="selectPayment('WavePay')">
+                    <div class="pay-logo-box"><img src="wave.png" alt="WavePay"></div>
+                    <div class="pay-details">
+                        <div class="pay-method-name">WavePay</div>
+                        <div class="pay-phone">09680463404</div>
+                        <div class="pay-acc-name">May Myat Noe Pwint</div>
+                    </div>
+                    <button type="button" class="copy-btn" data-label="ကူးမည်" onclick="copyPayNum('09680463404', this, 'WavePay', event)">ကူးမည်</button>
+                </div>
+            </div>
+
+            <a id="checkoutTgLink" href="#" target="_blank" class="checkout-send-btn">လွှဲပြီး ပြေစာပို့ရန်</a>
         </div>
     </div>
 
     <script>
         const modal = document.getElementById('priceModal');
-        let curApp = ""; let curSel = ""; let curTotalStr = "";
-        let activeCat = "all";
+        const checkoutModal = document.getElementById('checkoutModal');
+        const cartBar = document.getElementById('cartBar');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartDrawerBackdrop = document.getElementById('cartDrawerBackdrop');
 
-        // Snow Effect
-        for(let i=0; i<25; i++) {
+        let curApp = "";
+        let activeCat = "all";
+        let cart = {};
+        let selectedPayment = "";
+        let isDrawerOpen = false;
+        let modalCloseTimer = null;
+        let checkoutCloseTimer = null;
+
+        // Christmas Snow Effect
+        const snowArea = document.getElementById('snowArea');
+        const snowChars = ['❄', '❅', '❆', '✦'];
+        for(let i=0; i<34; i++) {
             let s = document.createElement('div');
-            s.className = 'snowflake'; s.innerHTML = '❅';
-            s.style.left = Math.random()*100 + '%'; s.style.animationDuration = (Math.random()*5 + 5) + 's';
-            document.getElementById('snowArea').appendChild(s);
+            s.className = 'snowflake' + (i % 4 === 0 ? ' gold-flake' : '');
+            s.innerHTML = snowChars[i % snowChars.length];
+            s.style.left = Math.random()*100 + '%';
+            s.style.fontSize = (0.7 + Math.random()*0.95) + 'em';
+            s.style.opacity = (0.35 + Math.random()*0.55).toFixed(2);
+            s.style.animationDuration = (6 + Math.random()*7) + 's, ' + (3 + Math.random()*3) + 's';
+            s.style.animationDelay = (-Math.random()*12) + 's, ' + (-Math.random()*4) + 's';
+            snowArea.appendChild(s);
         }
 
-        // Multiple categories function with - 0 + quantity stepper
+        // Christmas Fairy Lights in Header
+        const lightsBar = document.getElementById('xmasLights');
+        if (lightsBar) {
+            const bulbColors = ['red', 'gold', 'green', 'gold'];
+            for (let i = 0; i < 16; i++) {
+                const b = document.createElement('span');
+                b.className = 'xmas-bulb ' + bulbColors[i % bulbColors.length];
+                b.style.animationDelay = (i * 0.22) + 's';
+                lightsBar.appendChild(b);
+            }
+        }
+
+        // Tag each product card with its app name for cart count badges
+        document.querySelectorAll('.product-card').forEach(card => {
+            const oc = card.getAttribute('onclick') || '';
+            const m = oc.match(/open(?:P|Product)\('([^']+)'/);
+            if (m) card.setAttribute('data-app', m[1]);
+        });
+
+        // Close modals on backdrop tap
+        modal.addEventListener('click', e => { if (e.target === modal) closeM(); });
+        checkoutModal.addEventListener('click', e => { if (e.target === checkoutModal) closeCheckout(); });
+
+        function syncBodyScroll() {
+            const anyOpen = modal.style.display === 'block' || checkoutModal.style.display === 'block';
+            document.body.style.overflow = anyOpen ? 'hidden' : '';
+        }
+
+        function makeKey(appName, catTitle, catBadge, itemName, priceText) {
+            return `${appName}||${catTitle}||${catBadge}||${itemName}||${priceText}`;
+        }
+
+        function parsePrice(priceText) {
+            const digits = priceText.replace(/[^0-9]/g, '');
+            return digits === '' ? null : parseInt(digits, 10);
+        }
+
+        function setCartItemQty(itemData, newQty) {
+            if (newQty <= 0) {
+                delete cart[itemData.key];
+            } else {
+                cart[itemData.key] = {
+                    key: itemData.key,
+                    appName: itemData.appName,
+                    catTitle: itemData.catTitle,
+                    catBadge: itemData.catBadge,
+                    itemName: itemData.itemName,
+                    priceText: itemData.priceText,
+                    unitPrice: itemData.unitPrice,
+                    qty: newQty
+                };
+            }
+            refreshCartUI();
+        }
+
+        function getCartTotals() {
+            const items = Object.values(cart);
+            let totalQty = 0;
+            let totalPrice = 0;
+            let hasUnknown = false;
+
+            items.forEach(item => {
+                totalQty += item.qty;
+                if (item.unitPrice !== null) {
+                    totalPrice += item.unitPrice * item.qty;
+                } else {
+                    hasUnknown = true;
+                }
+            });
+
+            let totalStr = "";
+            if (items.length === 0) {
+                totalStr = "0 KS";
+            } else if (hasUnknown && totalPrice === 0) {
+                totalStr = "Telegram မှာလာမေးပါ";
+            } else if (hasUnknown) {
+                totalStr = `${totalPrice.toLocaleString()} KS + စုံစမ်းရန်`;
+            } else {
+                totalStr = `${totalPrice.toLocaleString()} KS`;
+            }
+
+            return { items, totalQty, totalPrice, hasUnknown, totalStr };
+        }
+
+        function buildOrderMessage() {
+            const { items, totalStr } = getCartTotals();
+            if (items.length === 0) return "";
+
+            const lines = items.map(item => {
+                const detailParts = [item.catTitle];
+                if (item.catBadge) detailParts.push(item.catBadge);
+                detailParts.push(item.itemName);
+                if (item.qty > 1) detailParts.push(`×${item.qty}`);
+
+                const linePrice = item.unitPrice !== null
+                    ? `${(item.unitPrice * item.qty).toLocaleString()} KS`
+                    : item.priceText;
+
+                return `- ${item.appName} (${detailParts.join(' • ')})\n  Price: ${linePrice}`;
+            });
+
+            let msg = `${lines.join('\n\n')}\n---------------------------\nTotal: ${totalStr}`;
+            if (selectedPayment) {
+                msg += `\nPayment: ${selectedPayment}`;
+            }
+            return msg;
+        }
+
+        function refreshCartUI() {
+            const { items, totalQty, totalStr } = getCartTotals();
+            const isCheckoutOpen = checkoutModal.style.display === 'block';
+
+            // 1. Sync open price modal rows + selection hint
+            document.querySelectorAll('#modalPriceCategories .price-row').forEach(row => {
+                const key = row.getAttribute('data-key');
+                const qty = cart[key] ? cart[key].qty : 0;
+                row.querySelector('.qty-val').innerText = qty;
+                row.classList.toggle('selected', qty > 0);
+                row.querySelector('.minus-btn').classList.toggle('minus-disabled', qty === 0);
+            });
+
+            const selText = document.getElementById('selectionText');
+            const curAppItems = items.filter(it => it.appName === curApp);
+            if (curAppItems.length > 0) {
+                let appTotal = 0;
+                let appUnknown = false;
+                let appQty = 0;
+                curAppItems.forEach(it => {
+                    appQty += it.qty;
+                    if (it.unitPrice !== null) appTotal += it.unitPrice * it.qty;
+                    else appUnknown = true;
+                });
+                const appTotalMsg = appUnknown
+                    ? (appTotal > 0 ? `${appTotal.toLocaleString()} KS + စုံစမ်းရန်` : "Telegram မှာလာမေးပါ")
+                    : `${appTotal.toLocaleString()} KS`;
+
+                selText.innerHTML = `${curApp} • ${appQty} ခု ရွေးထားသည်<div style="color:#f0d06b; text-shadow:0 0 12px rgba(212,175,55,0.7); font-size:1.05rem; font-weight:900; margin-top:6px;">${appTotalMsg}</div>`;
+                selText.style.color = "#ffffff";
+            } else {
+                selText.innerText = "(ဝယ်ယူမည့်အမျိုးအစားနှင့် အရေအတွက်ကိုရွေးပါ)";
+                selText.style.color = "#f0d06b";
+            }
+
+            // 2. Sync product card badges on main grid
+            const appCounts = {};
+            items.forEach(it => {
+                appCounts[it.appName] = (appCounts[it.appName] || 0) + it.qty;
+            });
+            document.querySelectorAll('.product-card[data-app]').forEach(card => {
+                const app = card.getAttribute('data-app');
+                const cnt = appCounts[app] || 0;
+                let badge = card.querySelector('.card-cart-badge');
+                if (cnt > 0) {
+                    if (!badge) {
+                        badge = document.createElement('span');
+                        badge.className = 'card-cart-badge';
+                        card.appendChild(badge);
+                    }
+                    badge.innerText = cnt;
+                } else if (badge) {
+                    badge.remove();
+                }
+            });
+
+            // 3. Sync sticky bottom cart bar
+            if (totalQty > 0) {
+                document.body.classList.add('cart-active');
+                document.getElementById('cartBarTotal').innerText = `စုစုပေါင်း: ${totalStr}`;
+                document.getElementById('cartBarCount').innerText = `${totalQty} ခု ရွေးထားသည်`;
+                cartBar.classList.toggle('visible', !isCheckoutOpen);
+            } else {
+                document.body.classList.remove('cart-active');
+                cartBar.classList.remove('visible');
+                toggleCartDrawer(false);
+                if (isCheckoutOpen) closeCheckout();
+            }
+
+            // 4. Render expandable cart drawer
+            renderCartDrawer(items);
+
+            // 5. Render checkout modal summary if items exist
+            if (totalQty > 0) {
+                renderCheckout(items, totalStr);
+            }
+
+            // 6. Sync Telegram links
+            updateLinks();
+        }
+
+        function renderCartDrawer(items) {
+            const list = document.getElementById('cartDrawerList');
+            list.innerHTML = "";
+            items.forEach(item => {
+                const subParts = [item.catTitle];
+                if (item.catBadge) subParts.push(item.catBadge);
+                subParts.push(item.itemName);
+
+                const linePrice = item.unitPrice !== null
+                    ? `${(item.unitPrice * item.qty).toLocaleString()} KS`
+                    : item.priceText;
+
+                const row = document.createElement('div');
+                row.className = 'cart-drawer-item';
+
+                const info = document.createElement('div');
+                info.className = 'cart-drawer-info';
+
+                const appEl = document.createElement('div');
+                appEl.className = 'cart-drawer-app';
+                appEl.textContent = item.appName;
+
+                const subEl = document.createElement('div');
+                subEl.className = 'cart-drawer-sub';
+                subEl.textContent = subParts.join(' • ');
+
+                const priceEl = document.createElement('div');
+                priceEl.className = 'cart-drawer-price';
+                priceEl.textContent = linePrice;
+
+                info.appendChild(appEl);
+                info.appendChild(subEl);
+                info.appendChild(priceEl);
+
+                const stepper = document.createElement('div');
+                stepper.className = 'drawer-stepper';
+
+                const mBtn = document.createElement('button');
+                mBtn.type = 'button';
+                mBtn.className = 'qty-btn';
+                mBtn.textContent = '−';
+                mBtn.onclick = () => setCartItemQty(item, item.qty - 1);
+
+                const qVal = document.createElement('span');
+                qVal.className = 'qty-val';
+                qVal.textContent = item.qty;
+
+                const pBtn = document.createElement('button');
+                pBtn.type = 'button';
+                pBtn.className = 'qty-btn';
+                pBtn.textContent = '+';
+                pBtn.onclick = () => setCartItemQty(item, item.qty + 1);
+
+                stepper.appendChild(mBtn);
+                stepper.appendChild(qVal);
+                stepper.appendChild(pBtn);
+
+                row.appendChild(info);
+                row.appendChild(stepper);
+                list.appendChild(row);
+            });
+        }
+
+        function toggleCartDrawer(forceState) {
+            const { totalQty } = getCartTotals();
+            if (totalQty === 0) forceState = false;
+            isDrawerOpen = typeof forceState === 'boolean' ? forceState : !isDrawerOpen;
+            cartDrawer.classList.toggle('open', isDrawerOpen);
+            cartDrawerBackdrop.classList.toggle('open', isDrawerOpen);
+            cartBar.classList.toggle('drawer-open', isDrawerOpen);
+        }
+
+        function clearCart() {
+            cart = {};
+            selectedPayment = "";
+            document.getElementById('payKpay').classList.remove('selected');
+            document.getElementById('payWave').classList.remove('selected');
+            toggleCartDrawer(false);
+            refreshCartUI();
+        }
+
+        function openCheckout() {
+            const { items, totalStr } = getCartTotals();
+            if (items.length === 0) return;
+            clearTimeout(checkoutCloseTimer);
+            toggleCartDrawer(false);
+            renderCheckout(items, totalStr);
+            cartBar.classList.remove('visible');
+            checkoutModal.style.display = 'block';
+            syncBodyScroll();
+            setTimeout(() => checkoutModal.classList.add('open'), 10);
+        }
+
+        function closeCheckout() {
+            checkoutModal.classList.remove('open');
+            clearTimeout(checkoutCloseTimer);
+            checkoutCloseTimer = setTimeout(() => {
+                checkoutModal.style.display = 'none';
+                syncBodyScroll();
+                if (getCartTotals().totalQty > 0) {
+                    cartBar.classList.add('visible');
+                }
+            }, 250);
+        }
+
+        function renderCheckout(items, totalStr) {
+            const list = document.getElementById('checkoutItemList');
+            list.innerHTML = "";
+            items.forEach(item => {
+                const subParts = [item.catTitle];
+                if (item.catBadge) subParts.push(item.catBadge);
+                subParts.push(item.itemName);
+
+                const linePrice = item.unitPrice !== null
+                    ? `${(item.unitPrice * item.qty).toLocaleString()} KS`
+                    : item.priceText;
+
+                const row = document.createElement('div');
+                row.className = 'co-item-row';
+
+                const left = document.createElement('div');
+                left.className = 'co-item-left';
+
+                const nameEl = document.createElement('div');
+                nameEl.className = 'co-item-name';
+                nameEl.textContent = item.appName;
+                if (item.qty > 1) {
+                    const pill = document.createElement('span');
+                    pill.className = 'co-qty-pill';
+                    pill.textContent = `×${item.qty}`;
+                    nameEl.appendChild(pill);
+                }
+
+                const metaEl = document.createElement('div');
+                metaEl.className = 'co-item-meta';
+                metaEl.textContent = subParts.join(' • ');
+
+                const priceEl = document.createElement('div');
+                priceEl.className = 'co-item-price';
+                priceEl.textContent = linePrice;
+
+                left.appendChild(nameEl);
+                left.appendChild(metaEl);
+                row.appendChild(left);
+                row.appendChild(priceEl);
+                list.appendChild(row);
+            });
+
+            document.getElementById('checkoutGrandTotal').textContent = totalStr;
+            const msg = buildOrderMessage();
+            document.getElementById('checkoutTgLink').href = `https://t.me/pulse_premium?text=${encodeURIComponent(msg)}`;
+        }
+
+        function selectPayment(method) {
+            selectedPayment = method;
+            document.getElementById('payKpay').classList.toggle('selected', method === 'KPay');
+            document.getElementById('payWave').classList.toggle('selected', method === 'WavePay');
+            updateLinks();
+        }
+
+        function fallbackCopy(text, onDone) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, 99999);
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(ta);
+            onDone();
+        }
+
+        function copyPayNum(num, btn, method, e) {
+            if (e) e.stopPropagation();
+            selectPayment(method);
+
+            const markCopied = () => {
+                const orig = btn.getAttribute('data-label') || 'ကူးမည်';
+                btn.innerText = 'ကူးပြီး ✓';
+                btn.classList.add('copied');
+                clearTimeout(btn._copyTimer);
+                btn._copyTimer = setTimeout(() => {
+                    btn.innerText = orig;
+                    btn.classList.remove('copied');
+                }, 1800);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(num).then(markCopied).catch(() => fallbackCopy(num, markCopied));
+            } else {
+                fallbackCopy(num, markCopied);
+            }
+        }
+
+        // Multiple categories function with persistent cart & - 0 + quantity stepper
         function openP(name, img, catData) {
-            curApp = name; curSel = ""; curTotalStr = "";
+            clearTimeout(modalCloseTimer);
+            curApp = name;
             document.getElementById('detailName').innerText = name;
             document.getElementById('detailImg').src = img;
             const container = document.getElementById('modalPriceCategories');
             container.innerHTML = "";
+            let hasInquiryItem = false;
 
             catData.forEach(cat => {
-                let hasBadge = cat.length === 3;
-                let catTitle = cat[0];
-                let catBadge = hasBadge ? cat[1] : "";
-                let items = hasBadge ? cat[2] : cat[1];
+                const hasBadge = cat.length === 3;
+                const catTitle = cat[0];
+                const catBadge = hasBadge ? cat[1] : "";
+                const items = hasBadge ? cat[2] : cat[1];
 
-                let card = document.createElement('div');
+                const card = document.createElement('div');
                 card.className = 'price-category-card';
-                card.innerHTML = `<div class="price-category-header"><span class="price-category-title">${catTitle}</span>${catBadge ? `<span class="price-category-badge">${catBadge}</span>` : ''}</div>`;
+
+                const header = document.createElement('div');
+                header.className = 'price-category-header';
+                const titleEl = document.createElement('span');
+                titleEl.className = 'price-category-title';
+                titleEl.textContent = catTitle;
+                header.appendChild(titleEl);
+                if (catBadge) {
+                    const badgeEl = document.createElement('span');
+                    badgeEl.className = 'price-category-badge';
+                    badgeEl.textContent = catBadge;
+                    header.appendChild(badgeEl);
+                }
+                card.appendChild(header);
 
                 items.forEach(item => {
-                    let row = document.createElement('div');
-                    row.className = 'price-row';
-                    row.innerHTML = `
-                        <div class="price-info">
-                            <h4>${item[0]}</h4>
-                            <span class="price-amount">${item[1]}</span>
-                        </div>
-                        <div class="qty-stepper">
-                            <button type="button" class="qty-btn minus-btn minus-disabled" aria-label="Decrease">−</button>
-                            <span class="qty-val">0</span>
-                            <button type="button" class="qty-btn plus-btn" aria-label="Increase">+</button>
-                        </div>
-                    `;
+                    const itemName = item[0];
+                    const priceText = item[1];
+                    const key = makeKey(name, catTitle, catBadge, itemName, priceText);
+                    const unitPrice = parsePrice(priceText);
+                    if (unitPrice === null) hasInquiryItem = true;
 
-                    let groupLabel = catBadge ? `${catTitle} (${catBadge})` : catTitle;
-                    let itemPriceStr = item[1].replace(/[^0-9]/g, '');
+                    const itemData = {
+                        key,
+                        appName: name,
+                        catTitle,
+                        catBadge,
+                        itemName,
+                        priceText,
+                        unitPrice
+                    };
+                    const initialQty = cart[key] ? cart[key].qty : 0;
 
-                    row.setAttribute('data-label', `${groupLabel} - ${item[0]}`);
-                    row.setAttribute('data-price-text', item[1]);
-                    row.setAttribute('data-price', itemPriceStr);
-                    row.setAttribute('data-qty', '0');
+                    const row = document.createElement('div');
+                    row.className = 'price-row' + (initialQty > 0 ? ' selected' : '');
+                    row.setAttribute('data-key', key);
 
-                    let minusBtn = row.querySelector('.minus-btn');
-                    let plusBtn = row.querySelector('.plus-btn');
-                    let qtyVal = row.querySelector('.qty-val');
+                    const info = document.createElement('div');
+                    info.className = 'price-info';
+                    const h4 = document.createElement('h4');
+                    h4.textContent = itemName;
+                    const amt = document.createElement('span');
+                    amt.className = 'price-amount';
+                    amt.textContent = priceText;
+                    info.appendChild(h4);
+                    info.appendChild(amt);
 
-                    function setQty(newQty) {
-                        if (newQty < 0) newQty = 0;
-                        row.setAttribute('data-qty', String(newQty));
-                        qtyVal.innerText = newQty;
-                        row.classList.toggle('selected', newQty > 0);
-                        minusBtn.classList.toggle('minus-disabled', newQty === 0);
-                        recalcSelection();
-                    }
+                    const stepper = document.createElement('div');
+                    stepper.className = 'qty-stepper';
+                    const minusBtn = document.createElement('button');
+                    minusBtn.type = 'button';
+                    minusBtn.className = 'qty-btn minus-btn' + (initialQty === 0 ? ' minus-disabled' : '');
+                    minusBtn.setAttribute('aria-label', 'Decrease');
+                    minusBtn.textContent = '−';
+
+                    const qtyVal = document.createElement('span');
+                    qtyVal.className = 'qty-val';
+                    qtyVal.textContent = initialQty;
+
+                    const plusBtn = document.createElement('button');
+                    plusBtn.type = 'button';
+                    plusBtn.className = 'qty-btn plus-btn';
+                    plusBtn.setAttribute('aria-label', 'Increase');
+                    plusBtn.textContent = '+';
 
                     minusBtn.onclick = function() {
-                        setQty(parseInt(row.getAttribute('data-qty'), 10) - 1);
+                        const cur = cart[key] ? cart[key].qty : 0;
+                        setCartItemQty(itemData, cur - 1);
                     };
-
                     plusBtn.onclick = function() {
-                        setQty(parseInt(row.getAttribute('data-qty'), 10) + 1);
+                        const cur = cart[key] ? cart[key].qty : 0;
+                        setCartItemQty(itemData, cur + 1);
                     };
 
+                    stepper.appendChild(minusBtn);
+                    stepper.appendChild(qtyVal);
+                    stepper.appendChild(plusBtn);
+
+                    row.appendChild(info);
+                    row.appendChild(stepper);
                     card.appendChild(row);
                 });
                 container.appendChild(card);
             });
 
-            document.getElementById('selectionText').innerText = "(ဝယ်ယူမည့်အမျိုးအစားနှင့် အရေအတွက်ကိုရွေးပါ)";
-            document.getElementById('selectionText').style.color = "#D4AF37";
-            updateLinks();
-            modal.style.display = 'block'; setTimeout(() => modal.classList.add('open'), 10);
-        }
-
-        function recalcSelection() {
-            let selectedArr = [];
-            let totalPrice = 0;
-            let isUnknownPrice = false;
-
-            document.querySelectorAll('#modalPriceCategories .price-row').forEach(r => {
-                let qty = parseInt(r.getAttribute('data-qty'), 10) || 0;
-                if (qty <= 0) return;
-
-                let label = r.getAttribute('data-label');
-                let priceText = r.getAttribute('data-price-text');
-                let p = r.getAttribute('data-price');
-
-                if (p !== "") {
-                    let lineTotal = parseInt(p, 10) * qty;
-                    totalPrice += lineTotal;
-                    selectedArr.push(qty > 1 ? `${label} ×${qty} (${lineTotal.toLocaleString()} KS)` : `${label} (${priceText})`);
-                } else {
-                    isUnknownPrice = true;
-                    selectedArr.push(qty > 1 ? `${label} ×${qty} (${priceText})` : `${label} (${priceText})`);
-                }
-            });
-
-            curSel = selectedArr.join(' + ');
-
-            if (selectedArr.length > 0) {
-                let totalMsg = isUnknownPrice ? "Telegram မှာလာမေးပါ" : `${totalPrice.toLocaleString()} KS`;
-                curTotalStr = totalMsg;
-                let neonHtml = `<div style="color: #D4AF37; text-shadow: 0 0 12px rgba(212, 175, 55, 0.8); font-size: 1.1rem; font-weight: 900; margin-top: 8px;">စုစုပေါင်း = ${totalMsg}</div>`;
-
-                document.getElementById('selectionText').innerHTML = `ရွေးချယ်ထားမှု: ${curSel} ${neonHtml}`;
-                document.getElementById('selectionText').style.color = "#ffffff";
+            const inqBtn = document.getElementById('inquiryTgBtn');
+            if (hasInquiryItem) {
+                inqBtn.href = `https://t.me/pulse_premium?text=${encodeURIComponent(name + ' ဈေးစုံစမ်းလိုပါသည်၊၊')}`;
+                inqBtn.style.display = 'flex';
             } else {
-                curTotalStr = "";
-                document.getElementById('selectionText').innerText = "(ဝယ်ယူမည့်အမျိုးအစားနှင့် အရေအတွက်ကိုရွေးပါ)";
-                document.getElementById('selectionText').style.color = "#D4AF37";
+                inqBtn.style.display = 'none';
             }
-            updateLinks();
+
+            refreshCartUI();
+            modal.style.display = 'block';
+            syncBodyScroll();
+            setTimeout(() => modal.classList.add('open'), 10);
         }
 
         // Simple open function
@@ -335,20 +912,21 @@
         }
 
         function updateLinks() {
-            let msg = "";
-            if (curSel) {
-                if (curTotalStr && curTotalStr !== "Telegram မှာလာမေးပါ") {
-                    msg = `ဝယ်ယူလိုပါသည်\nပစ္စည်း - ${curApp}\nရွေးချယ်မှု - ${curSel}\nစုစုပေါင်း - ${curTotalStr}`;
-                } else {
-                    msg = `${curApp} ၏ ${curSel} ကို ဝယ်ယူလိုပါသည်၊၊`;
-                }
-            } else {
-                msg = `${curApp} စုံစမ်းလိုပါသည်၊၊`;
-            }
-            document.getElementById('tgLink').href = `https://t.me/pulse_premium?text=${encodeURIComponent(msg)}`;
+            const orderMsg = buildOrderMessage();
+            const checkoutMsg = orderMsg ? orderMsg : `${curApp} စုံစမ်းလိုပါသည်၊၊`;
+            document.getElementById('checkoutTgLink').href = `https://t.me/pulse_premium?text=${encodeURIComponent(checkoutMsg)}`;
+            const askMsg = curApp ? `${curApp} စုံစမ်းလိုပါသည်၊၊` : `စုံစမ်းလိုပါသည်၊၊`;
+            document.getElementById('tgLink').href = `https://t.me/pulse_premium?text=${encodeURIComponent(askMsg)}`;
         }
 
-        function closeM() { modal.classList.remove('open'); setTimeout(() => modal.style.display = 'none', 400); }
+        function closeM() {
+            modal.classList.remove('open');
+            clearTimeout(modalCloseTimer);
+            modalCloseTimer = setTimeout(() => {
+                modal.style.display = 'none';
+                syncBodyScroll();
+            }, 300);
+        }
 
         function selectCategory(cat, btn) {
             activeCat = cat;
