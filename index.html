@@ -352,6 +352,7 @@
         const cartDrawerBackdrop = document.getElementById('cartDrawerBackdrop');
 
         let curApp = "";
+        let curAppIsInquiryOnly = false;
         let activeCat = "all";
         let cart = {};
         let selectedPayment = "";
@@ -469,11 +470,14 @@
 
             // 1. Sync open price modal rows + selection hint
             document.querySelectorAll('#modalPriceCategories .price-row').forEach(row => {
+                const qtyValEl = row.querySelector('.qty-val');
+                const minusBtnEl = row.querySelector('.minus-btn');
+                if (!qtyValEl || !minusBtnEl) return;
                 const key = row.getAttribute('data-key');
                 const qty = cart[key] ? cart[key].qty : 0;
-                row.querySelector('.qty-val').innerText = qty;
+                qtyValEl.innerText = qty;
                 row.classList.toggle('selected', qty > 0);
-                row.querySelector('.minus-btn').classList.toggle('minus-disabled', qty === 0);
+                minusBtnEl.classList.toggle('minus-disabled', qty === 0);
             });
 
             const selText = document.getElementById('selectionText');
@@ -494,7 +498,9 @@
                 selText.innerHTML = `${curApp} • ${appQty} ခု ရွေးထားသည်<div style="color:#D4AF37; text-shadow:0 0 12px rgba(212,175,55,0.7); font-size:1.05rem; font-weight:900; margin-top:6px;">${appTotalMsg}</div>`;
                 selText.style.color = "#ffffff";
             } else {
-                selText.innerText = "(ဝယ်ယူမည့်အမျိုးအစားနှင့် အရေအတွက်ကိုရွေးပါ)";
+                selText.innerText = curAppIsInquiryOnly
+                    ? "(ဈေးနှုန်းစုံစမ်းရန် အောက်ပါခလုတ်ကို နှိပ်ပါ)"
+                    : "(ဝယ်ယူမည့်အမျိုးအစားနှင့် အရေအတွက်ကိုရွေးပါ)";
                 selText.style.color = "#D4AF37";
             }
 
@@ -750,6 +756,7 @@
             const container = document.getElementById('modalPriceCategories');
             container.innerHTML = "";
             let hasInquiryItem = false;
+            let hasPricedItem = false;
 
             catData.forEach(cat => {
                 const hasBadge = cat.length === 3;
@@ -780,6 +787,7 @@
                     const key = makeKey(name, catTitle, catBadge, itemName, priceText);
                     const unitPrice = parsePrice(priceText);
                     if (unitPrice === null) hasInquiryItem = true;
+                    else hasPricedItem = true;
 
                     const itemData = {
                         key,
@@ -806,43 +814,48 @@
                     info.appendChild(h4);
                     info.appendChild(amt);
 
-                    const stepper = document.createElement('div');
-                    stepper.className = 'qty-stepper';
-                    const minusBtn = document.createElement('button');
-                    minusBtn.type = 'button';
-                    minusBtn.className = 'qty-btn minus-btn' + (initialQty === 0 ? ' minus-disabled' : '');
-                    minusBtn.setAttribute('aria-label', 'Decrease');
-                    minusBtn.textContent = '−';
-
-                    const qtyVal = document.createElement('span');
-                    qtyVal.className = 'qty-val';
-                    qtyVal.textContent = initialQty;
-
-                    const plusBtn = document.createElement('button');
-                    plusBtn.type = 'button';
-                    plusBtn.className = 'qty-btn plus-btn';
-                    plusBtn.setAttribute('aria-label', 'Increase');
-                    plusBtn.textContent = '+';
-
-                    minusBtn.onclick = function() {
-                        const cur = cart[key] ? cart[key].qty : 0;
-                        setCartItemQty(itemData, cur - 1);
-                    };
-                    plusBtn.onclick = function() {
-                        const cur = cart[key] ? cart[key].qty : 0;
-                        setCartItemQty(itemData, cur + 1);
-                    };
-
-                    stepper.appendChild(minusBtn);
-                    stepper.appendChild(qtyVal);
-                    stepper.appendChild(plusBtn);
-
                     row.appendChild(info);
-                    row.appendChild(stepper);
+
+                    if (unitPrice !== null) {
+                        const stepper = document.createElement('div');
+                        stepper.className = 'qty-stepper';
+                        const minusBtn = document.createElement('button');
+                        minusBtn.type = 'button';
+                        minusBtn.className = 'qty-btn minus-btn' + (initialQty === 0 ? ' minus-disabled' : '');
+                        minusBtn.setAttribute('aria-label', 'Decrease');
+                        minusBtn.textContent = '−';
+
+                        const qtyVal = document.createElement('span');
+                        qtyVal.className = 'qty-val';
+                        qtyVal.textContent = initialQty;
+
+                        const plusBtn = document.createElement('button');
+                        plusBtn.type = 'button';
+                        plusBtn.className = 'qty-btn plus-btn';
+                        plusBtn.setAttribute('aria-label', 'Increase');
+                        plusBtn.textContent = '+';
+
+                        minusBtn.onclick = function() {
+                            const cur = cart[key] ? cart[key].qty : 0;
+                            setCartItemQty(itemData, cur - 1);
+                        };
+                        plusBtn.onclick = function() {
+                            const cur = cart[key] ? cart[key].qty : 0;
+                            setCartItemQty(itemData, cur + 1);
+                        };
+
+                        stepper.appendChild(minusBtn);
+                        stepper.appendChild(qtyVal);
+                        stepper.appendChild(plusBtn);
+                        row.appendChild(stepper);
+                    }
+
                     card.appendChild(row);
                 });
                 container.appendChild(card);
             });
+
+            curAppIsInquiryOnly = hasInquiryItem && !hasPricedItem;
 
             const inqBtn = document.getElementById('inquiryTgBtn');
             if (hasInquiryItem) {
